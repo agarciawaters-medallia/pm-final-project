@@ -10,19 +10,19 @@ _Initiative: Velocity · Persona: Frontline Driver · Primary metric (M3): avg. 
 
 ### Scoring
 
-Value and Effort are 1–5. Quadrant: Value 4–5 = high value; Effort 1–2 = low effort. Splits: B1 → B1a (v1, Now) + B1 (full, Next); B3 → B3a (v1, Now) + B3 (full, Next).
+Value and Effort are 1–5. Quadrant: Value 4–5 = high value; Effort 1–2 = low effort. Splits: B1 → B1a (v1, Now) + B1 (full, Next); B3 → B3a (v1, Next) + B3 (full, Later). Now is capped at one major project plus one quick win, so B3a moved from Now to Next.
 
 | ID | Feature | Value (1–5) | Effort (1–5) | Quadrant | Bucket | Lane | Rationale |
 |---|---|---|---|---|---|---|---|
 | B1a | One-Click Compliance Checklist (v1, pre-filled) | 5 | 3 | Major Project | 70 Core | Now | Targets the 14.6-min compliance step, the largest single time sink in the backlog; v1 pre-fills from route data so drivers confirm instead of typing. |
-| B3a | Shift Handoff Summary, one-tap confirm (v1) | 4 | 2 | Quick Win | 70 Core | Now | Cuts the ~6.8 min/day handoff to one screen and one tap; a direct contribution to the 31 → 15 min workaround metric. |
+| B3a | Shift Handoff Summary, one-tap confirm (v1) | 4 | 2 | Quick Win | 70 Core | Next | Cuts the ~6.8 min/day handoff to one screen and one tap; moved from Now because the Now lane has one quick-win slot. |
 | B1 | One-Click Compliance Checklist (full rollout) | 5 | 4 | Major Project | 70 Core | Next | Extends B1a beyond the pilot once pre-fill accuracy is proven; Effort 4 reflects wider integrations. |
-| B3 | Shift Handoff Wizard (full guided flow) | 5 | 3 | Major Project | 70 Core | Next | Full guided handoff with an exceptions step; biggest backlog time saving after B1a. |
+| B3 | Shift Handoff Wizard (full guided flow) | 5 | 3 | Major Project | 70 Core | Later | Full guided handoff with an exceptions step; waits on B3a v1 feedback. Biggest backlog time saving after B1a. |
 | B2 | Smart Daily Report Auto-Fill | 4 | 4 | Major Project | 10 Explore | Later | Unproven AI bet; high value only if auto-fill is accurate, and it depends on B1a's data quality. |
 | B5 | Step Progress Indicator | 2 | 1 | Fill-In | 70 Core | Later | Cheap, but moves none of the four moments of misery; a distraction this quarter. |
-| B6 | Driver Alert Notifications | 3 | 2 | Fill-In | 20 Adjacent | Later | Route-change pushes might reduce dispatcher texts, but they don't fix the routing accuracy problem (BUG-2068). |
-| B9 | Compliance Audit Trail Export | 3 | 2 | Fill-In | 70 Core | Later | Serves auditors, not drivers; little effect on time lost per day. |
-| B4 | Mobile-First Coordinator Dashboard | 2 | 4 | Time Sinker | 20 Adjacent | Cut | Coordinator surface, not the frontline driver; high effort for no anchor. |
+| B6 | Driver Alert Notifications (route-change and compliance-flag pushes) | 4 | 2 | Quick Win | 20 Adjacent | Now | Drivers learn about route changes and compliance flags from a push instead of texting the dispatcher to check; low effort on existing push infrastructure. Does not fix the routing accuracy problem (BUG-2068). |
+| B9 | Compliance Audit Trail Export | 3 | 2 | Fill-In | 70 Core | Cut | Serves auditors, not drivers; little effect on time lost per day, so it doesn't earn a slot this quarter. |
+| B4 | Mobile-First Coordinator Dashboard | 2 | 4 | Time Sinker | 20 Adjacent | Later | Indirect path to the metric: easier coordinator scheduling and coordination should improve driver routes and efficiency. Effort 4 and no direct anchor link, so it stays in Later until that effect is shown. |
 | B7 | Contextual AI ETA Display | 2 | 3 | Time Sinker | 70 Core | Cut | Current adoption is 11%; touches none of the four moments of misery. |
 | B8 | Fleet Analytics Manager View | 2 | 4 | Time Sinker | 20 Adjacent | Cut | Executive persona, not the frontline driver; high effort. |
 | B10 | In-App Coordinator Training | 2 | 3 | Time Sinker | 20 Adjacent | Cut | Coordinator onboarding; no link to driver time lost. |
@@ -34,32 +34,35 @@ Value and Effort are 1–5. Quadrant: Value 4–5 = high value; Effort 1–2 = l
 Two slots: one major project (first shippable version) and one quick win. Estimates are unvalidated and need the engineers' review.
 
 - **B1a · One-Click Compliance Checklist, v1 (Major Project).** Ships: a pre-filled compliance checklist that drivers confirm and submit, on the three pilot accounts. Done: pilot is in week 4, compliance step time is measured against the 14.6-min baseline, and the NPS guardrail holds.
-- **B3a · Shift Handoff Summary, one-tap confirm (Quick Win).** Ships: one screen summarizing done stops, open stops and exceptions, with a single confirm tap, in the pilot by week 2. Done: pilot handoffs are logged in-app and the handoff step is measured against the ~6.8 min/day baseline.
+- **B6 · Driver Alert Notifications, route-change and compliance-flag pushes (Quick Win).** Ships: push alerts to pilot drivers when a route changes or a compliance flag is raised, using existing push infrastructure. Not in this cut: alert preferences, quiet hours, or a dispatcher-side composer. Done: pilot drivers on all three accounts receive both alert types, and dispatcher texts about route changes are compared with the pre-pilot count.
 
 ### Next
 
-- **B1 · Full compliance checklist rollout.** Scope: extend B1a from the three pilot accounts to all accounts once pre-fill accuracy is proven.
-- **B3 · Shift Handoff Wizard (full).** Scope: the guided handoff flow with an exceptions step, replacing the v1 summary.
+- **B1a → B1 · Full compliance checklist rollout (Major Project).** Scope: extend B1a from the three pilot accounts to all accounts once pre-fill accuracy is proven.
+- **B3a · Shift Handoff Summary, v1 (Quick Win).** Scope, proposed for the designer and CS lead to confirm:
+  - **Included in v1:** one screen built from the driver's route data showing stops completed, stops still open (address and sequence), and stops skipped or failed, each with a reason the driver picks from a fixed list. One "Confirm handoff" tap sends the summary to the dispatcher. The dispatcher sees a read-only summary, with nothing to fill in.
+  - **Not in v1:** the multi-step guided flow, free-text notes, photos, dispatcher actions on exceptions, a receiver acknowledgment step, and offline use. The summary needs a signal, so the blank-route problem (UXR-06/BUG-2050) still applies.
+  - **Done when:** pilot handoffs are submitted in-app for the whole pilot, handoff time is measured against the ~6.8 min/day baseline, and the NPS guardrail holds.
 
 ### Later
 
+- **B3 · Shift Handoff Wizard, full guided flow (Major Project).** Outcome: a guided handoff with an exceptions step, replacing the v1 summary. Source: backlog only; waits on B3a v1 feedback before it is scoped.
 - **B2 · Smart Daily Report Auto-Fill (Explore).** Outcome: drivers review a drafted daily report instead of writing one. Source: backlog only; no named requester. Depends on B1a data.
 - **B5 · Step Progress Indicator (Fill-In).** Outcome: drivers see where they are in the dispatch workflow. Source: backlog only; no named requester.
-- **B6 · Driver Alert Notifications (Fill-In).** Outcome: fewer dispatcher texts about route changes. Source: backlog; loosely related to the texting workaround in UXR-01.
-- **B9 · Compliance Audit Trail Export (Fill-In).** Outcome: one-click PDF of compliance records for regulatory audits. Source: backlog; serves the team's compliance-friction goal, not a named customer request.
+- **B4 · Mobile-First Coordinator Dashboard (Time Sinker, moved to Later by team decision).** Outcome: coordinators complete scheduling and coordination in two taps, which should improve driver routes and efficiency. Source: PM team decision, not a customer request; the driver-route effect is unproven.
 
 ### Cut List
 
 | ID | Feature | Reason |
 |---|---|---|
-| B4 | Mobile-First Coordinator Dashboard | Serves coordinators, not the frontline driver; Effort 4 for no anchor link. |
+| B9 | Compliance Audit Trail Export | Serves auditors, not drivers; little effect on time lost per day, so no slot this quarter. |
 | B7 | Contextual AI ETA Display | 11% adoption and no link to any moment of misery. |
 | B8 | Fleet Analytics Manager View | Executive persona; Effort 4 with no driver-time benefit this quarter. |
 | B10 | In-App Coordinator Training | Coordinator onboarding; no effect on driver time lost. |
 
 ### Now lane mix (70 / 20 / 10)
 
-Actual Now mix: **70 Core: 2 of 2 (100%) · 20 Adjacent: 0 · 10 Explore: 0.** Target is 70 / 20 / 10. The Now lane does not match it because no Adjacent item scored well enough, and the one Explore bet with Value 4 (B2) has Effort 4, which is too large for this pilot. I'm not padding the lane to hit the mix.
+Actual Now mix: **70 Core: 1 of 2 (50%) · 20 Adjacent: 1 of 2 (50%) · 10 Explore: 0.** Target is 70 / 20 / 10. The Now lane does not match it: B1a is Core (the major project) and B6 is Adjacent (the quick win), and the one Explore bet with Value 4 (B2) has Effort 4, which is too large for this pilot. I'm not padding the lane to hit the mix.
 
 ## PRD snippets
 

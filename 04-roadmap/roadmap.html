@@ -127,18 +127,26 @@
       ships: "A pre-filled compliance checklist that drivers confirm and submit, on the three pilot accounts.",
       done: "Pilot is in week 4, compliance step time is measured against the 14.6-min baseline, and the NPS guardrail holds.",
       metric: "M3 primary: time lost to workarounds (31 → 15 min/day). Guardrail: NPS." },
-    { id: "B3a", feature: "Shift Handoff Summary, one-tap confirm (v1)", value: 4, effort: 2, quadrant: "Quick Win", bucket: "core", lane: "now",
-      rationale: "Cuts the ~6.8 min/day handoff to one screen and one tap; a direct contribution to the 31 → 15 min workaround metric.",
-      ships: "One screen summarizing done stops, open stops and exceptions, with a single confirm tap.",
-      done: "In the pilot by week 2. Pilot handoffs are logged in-app and the handoff step is measured against the ~6.8 min/day baseline.",
-      metric: "M3 primary: time lost to workarounds (31 → 15 min/day)." },
+    { id: "B6", feature: "Driver Alert Notifications (route-change and compliance-flag pushes)", value: 4, effort: 2, quadrant: "Quick Win", bucket: "adjacent", lane: "now",
+      rationale: "Drivers learn about route changes and compliance flags from a push instead of texting the dispatcher to check; low effort on existing push infrastructure. Does not fix the routing accuracy problem (BUG-2068).",
+      ships: "Push alerts to pilot drivers when a route changes or a compliance flag is raised. Not in this cut: alert preferences, quiet hours, or a dispatcher-side composer.",
+      done: "Pilot drivers on all three accounts receive both alert types, and dispatcher texts about route changes are compared with the pre-pilot count.",
+      metric: "M3 primary (indirect): time lost to workarounds." },
     { id: "B1", feature: "One-Click Compliance Checklist (full rollout)", value: 5, effort: 4, quadrant: "Major Project", bucket: "core", lane: "next",
       rationale: "Extends B1a beyond the pilot once pre-fill accuracy is proven. Effort 4 reflects wider integrations.",
       scope: "Extend B1a from the three pilot accounts to all accounts once pre-fill accuracy is proven.",
       metric: "M3 primary: time lost to workarounds." },
-    { id: "B3", feature: "Shift Handoff Wizard (full guided flow)", value: 5, effort: 3, quadrant: "Major Project", bucket: "core", lane: "next",
-      rationale: "Full guided handoff with an exceptions step; biggest backlog time saving after B1a.",
-      scope: "The guided handoff flow with an exceptions step, replacing the v1 summary.",
+    { id: "B3a", feature: "Shift Handoff Summary, one-tap confirm (v1)", value: 4, effort: 2, quadrant: "Quick Win", bucket: "core", lane: "next",
+      rationale: "Cuts the ~6.8 min/day handoff to one screen and one tap; moved from Now because the Now lane has one quick-win slot.",
+      scope: "Proposed for the designer and CS lead to confirm.",
+      included: "One screen built from the driver's route data showing stops completed, stops still open (address and sequence), and stops skipped or failed, each with a reason the driver picks from a fixed list. One \"Confirm handoff\" tap sends the summary to the dispatcher, who sees a read-only summary with nothing to fill in.",
+      excluded: "The multi-step guided flow, free-text notes, photos, dispatcher actions on exceptions, a receiver acknowledgment step, and offline use. The summary needs a signal, so the blank-route problem (UXR-06/BUG-2050) still applies.",
+      done: "Pilot handoffs are submitted in-app for the whole pilot, handoff time is measured against the ~6.8 min/day baseline, and the NPS guardrail holds.",
+      metric: "M3 primary: time lost to workarounds (31 → 15 min/day)." },
+    { id: "B3", feature: "Shift Handoff Wizard (full guided flow)", value: 5, effort: 3, quadrant: "Major Project", bucket: "core", lane: "later",
+      rationale: "Full guided handoff with an exceptions step; waits on B3a v1 feedback. Biggest backlog time saving after B1a.",
+      outcome: "A guided handoff with an exceptions step, replacing the v1 summary.",
+      source: "Backlog only; waits on B3a v1 feedback before it is scoped.",
       metric: "M3 primary: time lost to workarounds." },
     { id: "B2", feature: "Smart Daily Report Auto-Fill", value: 4, effort: 4, quadrant: "Major Project", bucket: "explore", lane: "later",
       rationale: "Unproven AI bet; high value only if auto-fill is accurate, and it depends on B1a's data quality.",
@@ -150,18 +158,13 @@
       outcome: "Drivers see where they are in the dispatch workflow.",
       source: "Backlog only; no named requester.",
       metric: "None directly; fill-in." },
-    { id: "B6", feature: "Driver Alert Notifications", value: 3, effort: 2, quadrant: "Fill-In", bucket: "adjacent", lane: "later",
-      rationale: "Route-change pushes might reduce dispatcher texts, but they don't fix the routing accuracy problem (BUG-2068).",
-      outcome: "Fewer dispatcher texts about route changes.",
-      source: "Backlog; loosely related to the texting workaround in UXR-01.",
-      metric: "M3 primary (indirect)." },
-    { id: "B9", feature: "Compliance Audit Trail Export", value: 3, effort: 2, quadrant: "Fill-In", bucket: "core", lane: "later",
-      rationale: "Serves auditors, not drivers; little effect on time lost per day.",
-      outcome: "One-click PDF of compliance records for regulatory audits.",
-      source: "Backlog; serves the team's compliance-friction goal, not a named customer request.",
-      metric: "Team goal: cut compliance friction." },
-    { id: "B4", feature: "Mobile-First Coordinator Dashboard", value: 2, effort: 4, quadrant: "Time Sinker", bucket: "adjacent", lane: "cut",
-      reason: "Serves coordinators, not the frontline driver; Effort 4 for no anchor link." },
+    { id: "B4", feature: "Mobile-First Coordinator Dashboard", value: 2, effort: 4, quadrant: "Time Sinker", bucket: "adjacent", lane: "later",
+      rationale: "Indirect path to the metric: easier coordinator scheduling and coordination should improve driver routes and efficiency. Effort 4 and no direct anchor link, so it stays in Later until that effect is shown.",
+      outcome: "Coordinators complete scheduling and coordination in two taps, which should improve driver routes and efficiency.",
+      source: "PM team decision, not a customer request; the driver-route effect is unproven.",
+      metric: "M3 primary (indirect): time lost to workarounds." },
+    { id: "B9", feature: "Compliance Audit Trail Export", value: 3, effort: 2, quadrant: "Fill-In", bucket: "core", lane: "cut",
+      reason: "Serves auditors, not drivers; little effect on time lost per day, so no slot this quarter." },
     { id: "B7", feature: "Contextual AI ETA Display", value: 2, effort: 3, quadrant: "Time Sinker", bucket: "core", lane: "cut",
       reason: "11% adoption and no link to any moment of misery." },
     { id: "B8", feature: "Fleet Analytics Manager View", value: 2, effort: 4, quadrant: "Time Sinker", bucket: "adjacent", lane: "cut",
@@ -210,6 +213,9 @@
       d.appendChild(labeled("Done when:", item.done));
     } else if (item.lane === "next") {
       d.appendChild(labeled("Scope:", item.scope));
+      if (item.included) d.appendChild(labeled("Included in v1:", item.included));
+      if (item.excluded) d.appendChild(labeled("Not in v1:", item.excluded));
+      if (item.done) d.appendChild(labeled("Done when:", item.done));
     } else if (item.lane === "later") {
       d.appendChild(labeled("Outcome:", item.outcome));
       d.appendChild(labeled("Request source:", item.source));
@@ -278,7 +284,7 @@
   document.getElementById("mix").textContent =
     "Now lane mix (70 / 20 / 10): actual " +
     pct(count.core) + " / " + pct(count.adjacent) + " / " + pct(count.explore) +
-    " (" + count.core + " Core, " + count.adjacent + " Adjacent, " + count.explore + " Explore of " + nowItems.length + " items). Target 70 / 20 / 10 not met; no Adjacent or Explore item qualified this cycle.";
+    " (" + count.core + " Core, " + count.adjacent + " Adjacent, " + count.explore + " Explore of " + nowItems.length + " items). Target 70 / 20 / 10 not met this cycle; see the roadmap for why.";
 
   // Theme toggle. Respects the OS preference on first load.
   var root = document.documentElement;
