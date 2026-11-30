@@ -10,7 +10,7 @@ _Initiative: Velocity · Persona: Frontline Driver · Primary metric (M3): avg. 
 
 ### Scoring
 
-Value and Effort are 1–5. Quadrant: Value 4–5 = high value; Effort 1–2 = low effort. Splits: B1 → B1a (v1, Now) + B1 (full, Next); B3 → B3a (v1, Next) + B3 (full, Later). Now is capped at one major project plus one quick win, so B3a moved from Now to Next.
+Value and Effort are 1–5. Quadrant: Value 4–5 = high value; Effort 1–2 = low effort. Splits: B1 → B1a (v1, Now) + B1 (full, Next); B3 → B3a (v1, Next) + B3 (full, Later); B4 → B4a (v1 research spike, Later) + B4 (full build, Cut until the spike validates it). Now is capped at one major project plus one quick win, so B3a moved from Now to Next.
 
 | ID | Feature | Value (1–5) | Effort (1–5) | Quadrant | Bucket | Lane | Rationale |
 |---|---|---|---|---|---|---|---|
@@ -22,7 +22,8 @@ Value and Effort are 1–5. Quadrant: Value 4–5 = high value; Effort 1–2 = l
 | B5 | Step Progress Indicator | 2 | 1 | Fill-In | 70 Core | Later | Cheap, but moves none of the four moments of misery; a distraction this quarter. |
 | B6 | Driver Alert Notifications (route-change and compliance-flag pushes) | 4 | 2 | Quick Win | 20 Adjacent | Now | Drivers learn about route changes and compliance flags from a push instead of texting the dispatcher to check; low effort on existing push infrastructure. Does not fix the routing accuracy problem (BUG-2068). |
 | B9 | Compliance Audit Trail Export | 3 | 2 | Fill-In | 70 Core | Cut | Serves auditors, not drivers; little effect on time lost per day, so it doesn't earn a slot this quarter. |
-| B4 | Mobile-First Coordinator Dashboard | 2 | 4 | Time Sinker | 20 Adjacent | Later | Indirect path to the metric: easier coordinator scheduling and coordination should improve driver routes and efficiency. Effort 4 and no direct anchor link, so it stays in Later until that effect is shown. |
+| B4a | Coordinator Dashboard, v1 research spike | 3 | 2 | Fill-In | 20 Adjacent | Later | Tests whether two-tap coordinator scheduling and coordination is worth building. Its value is indirect: it tells us whether coordinator work can lift driver routes and efficiency. No engineering build. |
+| B4 | Mobile-First Coordinator Dashboard (full build) | 2 | 4 | Time Sinker | 20 Adjacent | Cut | Effort 4 and no direct anchor link. Revisit only if the B4a spike validates the two-tap flow and a driver-route effect. |
 | B7 | Contextual AI ETA Display | 2 | 3 | Time Sinker | 70 Core | Cut | Current adoption is 11%; touches none of the four moments of misery. |
 | B8 | Fleet Analytics Manager View | 2 | 4 | Time Sinker | 20 Adjacent | Cut | Executive persona, not the frontline driver; high effort. |
 | B10 | In-App Coordinator Training | 2 | 3 | Time Sinker | 20 Adjacent | Cut | Coordinator onboarding; no link to driver time lost. |
@@ -49,13 +50,19 @@ Two slots: one major project (first shippable version) and one quick win. Estima
 - **B3 · Shift Handoff Wizard, full guided flow (Major Project).** Outcome: a guided handoff with an exceptions step, replacing the v1 summary. Source: backlog only; waits on B3a v1 feedback before it is scoped.
 - **B2 · Smart Daily Report Auto-Fill (Explore).** Outcome: drivers review a drafted daily report instead of writing one. Source: backlog only; no named requester. Depends on B1a data.
 - **B5 · Step Progress Indicator (Fill-In).** Outcome: drivers see where they are in the dispatch workflow. Source: backlog only; no named requester.
-- **B4 · Mobile-First Coordinator Dashboard (Time Sinker, moved to Later by team decision).** Outcome: coordinators complete scheduling and coordination in two taps, which should improve driver routes and efficiency. Source: PM team decision, not a customer request; the driver-route effect is unproven.
+- **B4a · Coordinator Dashboard v1 research spike (Fill-In).** Outcome: a go/no-go on the full dashboard, based on whether coordinators finish scheduling and coordination in two taps and whether that plausibly lifts driver routes. Scope, proposed for the designer and CS lead to confirm:
+  - **Included:** a clickable prototype covering dispatch, compliance and handoff in two taps. Test it with coordinators on the three pilot accounts, timing their current and prototype flows. Write up the findings for the go/no-go.
+  - **Not included:** any engineering build, production data, or routing changes.
+  - **Done when:** the go/no-go memo has measured tap and time results and a stated view on the driver-route link.
+  - **Lane note:** this is a Fill-In, so it sits in Later under the lane rules. It needs designer and CS lead time, not engineering. Move it up if that capacity is free.
+  - **Source:** PM team decision, not a customer request; the driver-route effect is unproven.
 
 ### Cut List
 
 | ID | Feature | Reason |
 |---|---|---|
 | B9 | Compliance Audit Trail Export | Serves auditors, not drivers; little effect on time lost per day, so no slot this quarter. |
+| B4 | Mobile-First Coordinator Dashboard (full build) | Effort 4 and no direct anchor link. Revisit only if the B4a spike validates the flow and a driver-route effect. |
 | B7 | Contextual AI ETA Display | 11% adoption and no link to any moment of misery. |
 | B8 | Fleet Analytics Manager View | Executive persona; Effort 4 with no driver-time benefit this quarter. |
 | B10 | In-App Coordinator Training | Coordinator onboarding; no effect on driver time lost. |
