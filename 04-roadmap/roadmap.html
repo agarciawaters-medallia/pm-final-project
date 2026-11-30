@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic Velocity · Now / Next / Later Roadmap</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f1f5f9;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #334155;
+    --accent: #1e40af;
+    --chip-core-bg: #dbeafe; --chip-core-fg: #1e3a8a;
+    --chip-adj-bg: #dcfce7; --chip-adj-fg: #14532d;
+    --chip-exp-bg: #fef3c7; --chip-exp-fg: #78350f;
+    --quad-fg: #1f2937;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --card: #1e293b;
+    --border: #475569;
+    --text: #f1f5f9;
+    --muted: #cbd5e1;
+    --accent: #93c5fd;
+    --chip-core-bg: #1e3a8a; --chip-core-fg: #dbeafe;
+    --chip-adj-bg: #14532d; --chip-adj-fg: #dcfce7;
+    --chip-exp-bg: #78350f; --chip-exp-fg: #fef3c7;
+    --quad-fg: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  header {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    padding: 20px 24px; border-bottom: 1px solid var(--border);
+  }
+  h1 { font-size: 1.4rem; margin: 0; }
+  .sub { color: var(--muted); font-size: 0.92rem; margin: 4px 0 0; }
+  button.toggle {
+    font: inherit; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  }
+  button.toggle:focus-visible, .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  main { padding: 20px 24px 48px; }
+  .mix {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 16px; margin-bottom: 20px; font-size: 0.95rem;
+  }
+  .lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .lane { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .lane h2 { font-size: 1.1rem; margin: 0 0 4px; }
+  .lane .desc { color: var(--muted); font-size: 0.85rem; margin: 0 0 12px; }
+  section.cutlist { margin-top: 28px; }
+  section.cutlist h2 { font-size: 1.1rem; margin: 0 0 4px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 10px; cursor: pointer;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .card-title { font-weight: 600; margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 0.82rem; color: var(--muted); }
+  .pill { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--quad-fg); }
+  .chip { padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 0.8rem; white-space: nowrap; }
+  .chip.core { background: var(--chip-core-bg); color: var(--chip-core-fg); }
+  .chip.adjacent { background: var(--chip-adj-bg); color: var(--chip-adj-fg); }
+  .chip.explore { background: var(--chip-exp-bg); color: var(--chip-exp-fg); }
+  .detail { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 0.92rem; }
+  .card.open .detail { display: block; }
+  .detail p { margin: 0 0 8px; }
+  .detail .label { font-weight: 600; color: var(--accent); }
+  .empty { color: var(--muted); font-style: italic; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: var(--card); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface); }
+  .hint { color: var(--muted); font-size: 0.85rem; margin: 6px 0 0; }
+  footer { padding: 0 24px 32px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>RouteLogic Velocity · Roadmap</h1>
+    <p class="sub">Frontline Driver · Primary metric: time lost to workarounds, 31 → 15 min/day · Guardrail: NPS must not drop</p>
+  </div>
+  <button class="toggle" id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
+</header>
+
+<main>
+  <p class="mix" id="mix"></p>
+
+  <div class="lanes">
+    <div class="lane" id="lane-now">
+      <h2>Now</h2>
+      <p class="desc">One major project plus one quick win this pilot.</p>
+    </div>
+    <div class="lane" id="lane-next">
+      <h2>Next</h2>
+      <p class="desc">Next one to two cycles. One line of scope each.</p>
+    </div>
+    <div class="lane" id="lane-later">
+      <h2>Later</h2>
+      <p class="desc">Explore bets plus fill-ins. Distractions this quarter.</p>
+    </div>
+  </div>
+
+  <section class="cutlist" aria-labelledby="cut-h">
+    <h2 id="cut-h">Cut List</h2>
+    <p class="hint">Items we are saying no to this quarter.</p>
+    <div id="cut"></div>
+  </section>
+</main>
+
+<footer>Generated from the scoring table in <code>04-roadmap/roadmap-prd-prototype.md</code>. Bucket: 70 Core · 20 Adjacent · 10 Explore. Value and Effort are 1–5.</footer>
+
+<script>
+(function () {
+  var ITEMS = [
+    { id: "B1a", feature: "One-Click Compliance Checklist (v1, pre-filled)", value: 5, effort: 3, quadrant: "Major Project", bucket: "core", lane: "now",
+      rationale: "Targets the 14.6-min compliance step, the largest single time sink in the backlog. v1 pre-fills from route data so drivers confirm instead of typing.",
+      ships: "A pre-filled compliance checklist that drivers confirm and submit, on the three pilot accounts.",
+      done: "Pilot is in week 4, compliance step time is measured against the 14.6-min baseline, and the NPS guardrail holds.",
+      metric: "M3 primary: time lost to workarounds (31 → 15 min/day). Guardrail: NPS." },
+    { id: "B3a", feature: "Shift Handoff Summary, one-tap confirm (v1)", value: 4, effort: 2, quadrant: "Quick Win", bucket: "core", lane: "now",
+      rationale: "Cuts the ~6.8 min/day handoff to one screen and one tap; a direct contribution to the 31 → 15 min workaround metric.",
+      ships: "One screen summarizing done stops, open stops and exceptions, with a single confirm tap.",
+      done: "In the pilot by week 2. Pilot handoffs are logged in-app and the handoff step is measured against the ~6.8 min/day baseline.",
+      metric: "M3 primary: time lost to workarounds (31 → 15 min/day)." },
+    { id: "B1", feature: "One-Click Compliance Checklist (full rollout)", value: 5, effort: 4, quadrant: "Major Project", bucket: "core", lane: "next",
+      rationale: "Extends B1a beyond the pilot once pre-fill accuracy is proven. Effort 4 reflects wider integrations.",
+      scope: "Extend B1a from the three pilot accounts to all accounts once pre-fill accuracy is proven.",
+      metric: "M3 primary: time lost to workarounds." },
+    { id: "B3", feature: "Shift Handoff Wizard (full guided flow)", value: 5, effort: 3, quadrant: "Major Project", bucket: "core", lane: "next",
+      rationale: "Full guided handoff with an exceptions step; biggest backlog time saving after B1a.",
+      scope: "The guided handoff flow with an exceptions step, replacing the v1 summary.",
+      metric: "M3 primary: time lost to workarounds." },
+    { id: "B2", feature: "Smart Daily Report Auto-Fill", value: 4, effort: 4, quadrant: "Major Project", bucket: "explore", lane: "later",
+      rationale: "Unproven AI bet; high value only if auto-fill is accurate, and it depends on B1a's data quality.",
+      outcome: "Drivers review a drafted daily report instead of writing one.",
+      source: "Backlog only; no named requester.",
+      metric: "M3 primary: time lost to workarounds." },
+    { id: "B5", feature: "Step Progress Indicator", value: 2, effort: 1, quadrant: "Fill-In", bucket: "core", lane: "later",
+      rationale: "Cheap, but moves none of the four moments of misery; a distraction this quarter.",
+      outcome: "Drivers see where they are in the dispatch workflow.",
+      source: "Backlog only; no named requester.",
+      metric: "None directly; fill-in." },
+    { id: "B6", feature: "Driver Alert Notifications", value: 3, effort: 2, quadrant: "Fill-In", bucket: "adjacent", lane: "later",
+      rationale: "Route-change pushes might reduce dispatcher texts, but they don't fix the routing accuracy problem (BUG-2068).",
+      outcome: "Fewer dispatcher texts about route changes.",
+      source: "Backlog; loosely related to the texting workaround in UXR-01.",
+      metric: "M3 primary (indirect)." },
+    { id: "B9", feature: "Compliance Audit Trail Export", value: 3, effort: 2, quadrant: "Fill-In", bucket: "core", lane: "later",
+      rationale: "Serves auditors, not drivers; little effect on time lost per day.",
+      outcome: "One-click PDF of compliance records for regulatory audits.",
+      source: "Backlog; serves the team's compliance-friction goal, not a named customer request.",
+      metric: "Team goal: cut compliance friction." },
+    { id: "B4", feature: "Mobile-First Coordinator Dashboard", value: 2, effort: 4, quadrant: "Time Sinker", bucket: "adjacent", lane: "cut",
+      reason: "Serves coordinators, not the frontline driver; Effort 4 for no anchor link." },
+    { id: "B7", feature: "Contextual AI ETA Display", value: 2, effort: 3, quadrant: "Time Sinker", bucket: "core", lane: "cut",
+      reason: "11% adoption and no link to any moment of misery." },
+    { id: "B8", feature: "Fleet Analytics Manager View", value: 2, effort: 4, quadrant: "Time Sinker", bucket: "adjacent", lane: "cut",
+      reason: "Executive persona; Effort 4 with no driver-time benefit this quarter." },
+    { id: "B10", feature: "In-App Coordinator Training", value: 2, effort: 3, quadrant: "Time Sinker", bucket: "adjacent", lane: "cut",
+      reason: "Coordinator onboarding; no effect on driver time lost." }
+  ];
+
+  var BUCKET_LABEL = { core: "70 Core", adjacent: "20 Adjacent", explore: "10 Explore" };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function labeled(label, text) {
+    var p = document.createElement("p");
+    p.appendChild(el("span", "label", label + " "));
+    p.appendChild(document.createTextNode(text));
+    return p;
+  }
+
+  function card(item) {
+    var c = el("div", "card");
+    c.setAttribute("role", "button");
+    c.setAttribute("tabindex", "0");
+    c.setAttribute("aria-expanded", "false");
+
+    var top = el("div", "card-top");
+    top.appendChild(el("p", "card-title", item.id + " · " + item.feature));
+    top.appendChild(el("span", "chip " + item.bucket, BUCKET_LABEL[item.bucket]));
+    c.appendChild(top);
+
+    var meta = el("div", "meta");
+    meta.appendChild(el("span", "pill", "Value " + item.value));
+    meta.appendChild(el("span", "pill", "Effort " + item.effort));
+    meta.appendChild(el("span", "pill", item.quadrant));
+    c.appendChild(meta);
+
+    var d = el("div", "detail");
+    d.appendChild(labeled("Rationale:", item.rationale));
+    if (item.lane === "now") {
+      d.appendChild(labeled("What ships:", item.ships));
+      d.appendChild(labeled("Done when:", item.done));
+    } else if (item.lane === "next") {
+      d.appendChild(labeled("Scope:", item.scope));
+    } else if (item.lane === "later") {
+      d.appendChild(labeled("Outcome:", item.outcome));
+      d.appendChild(labeled("Request source:", item.source));
+    }
+    d.appendChild(labeled("Metric link:", item.metric || "See anchors."));
+    c.appendChild(d);
+
+    function toggle() {
+      var open = c.classList.toggle("open");
+      c.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    c.addEventListener("click", toggle);
+    c.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+    });
+    return c;
+  }
+
+  function fillLane(laneId, lane) {
+    var box = document.getElementById(laneId);
+    var items = ITEMS.filter(function (i) { return i.lane === lane; });
+    if (!items.length) box.appendChild(el("p", "empty", "Nothing in this lane."));
+    items.forEach(function (i) { box.appendChild(card(i)); });
+  }
+
+  fillLane("lane-now", "now");
+  fillLane("lane-next", "next");
+  fillLane("lane-later", "later");
+
+  var cut = document.getElementById("cut");
+  var cutItems = ITEMS.filter(function (i) { return i.lane === "cut"; });
+  cutItems.forEach(function (i) {
+    var c = el("div", "card");
+    c.setAttribute("role", "button");
+    c.setAttribute("tabindex", "0");
+    c.setAttribute("aria-expanded", "false");
+    var top = el("div", "card-top");
+    top.appendChild(el("p", "card-title", i.id + " · " + i.feature));
+    top.appendChild(el("span", "chip " + i.bucket, BUCKET_LABEL[i.bucket]));
+    c.appendChild(top);
+    var meta = el("div", "meta");
+    meta.appendChild(el("span", "pill", "Value " + i.value));
+    meta.appendChild(el("span", "pill", "Effort " + i.effort));
+    meta.appendChild(el("span", "pill", i.quadrant));
+    c.appendChild(meta);
+    var d = el("div", "detail");
+    d.appendChild(labeled("Reason:", i.reason));
+    c.appendChild(d);
+    function toggle() {
+      var open = c.classList.toggle("open");
+      c.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    c.addEventListener("click", toggle);
+    c.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+    });
+    cut.appendChild(c);
+  });
+
+  // Now lane mix, computed from the data (70 / 20 / 10).
+  var nowItems = ITEMS.filter(function (i) { return i.lane === "now"; });
+  var count = { core: 0, adjacent: 0, explore: 0 };
+  nowItems.forEach(function (i) { count[i.bucket]++; });
+  var total = nowItems.length || 1;
+  var pct = function (n) { return Math.round((n / total) * 100); };
+  document.getElementById("mix").textContent =
+    "Now lane mix (70 / 20 / 10): actual " +
+    pct(count.core) + " / " + pct(count.adjacent) + " / " + pct(count.explore) +
+    " (" + count.core + " Core, " + count.adjacent + " Adjacent, " + count.explore + " Explore of " + nowItems.length + " items). Target 70 / 20 / 10 not met; no Adjacent or Explore item qualified this cycle.";
+
+  // Theme toggle. Respects the OS preference on first load.
+  var root = document.documentElement;
+  var btn = document.getElementById("themeToggle");
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  function setTheme(t) {
+    root.setAttribute("data-theme", t);
+    btn.textContent = t === "dark" ? "Light mode" : "Dark mode";
+    btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+  }
+  setTheme(prefersDark ? "dark" : "light");
+  btn.addEventListener("click", function () {
+    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+})();
+</script>
+</body>
+</html>
