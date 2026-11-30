@@ -13,7 +13,7 @@ Availability: The app crashes on longer routes and loses every remaining stop, c
 
 ## Override with your evidence
 - **Where did you override Claude? (feature + old vs. new score or lane + why):** Increase the value and move up the Driver Alert Notifications that were pushed to 'later' - these can have a key impact early on in improving driver trust in following their assigned route and receiving timely route updates. I also increased an moved around a few items to deprioritize the compliance audit which has value but less impact on my persona
-- **Did Claude over-value a Sales/Eng request your M2 interviews don’t support?:** Most of the Sales / CS requests weren't over valued but actually placed in the cut list except for the Compliance Audit Trail export which is still in the Later column
+- **Did Claude over-value a Sales/Eng request your M2 interviews don’t support?:** Most of the Sales / CS requests weren't over valued but actually placed in the cut list and the Compliance Audit Trail export, which is now in the Cut List
 - **Did it underweight something your M3 cohort/funnel data strongly supports?:** Increase the value and move up the Driver Alert Notifications that were pushed to 'later' - these can have a key impact early on in improving driver trust in following their assigned route and receiving timely route updates
 
 ## Check the roadmap before you ship
