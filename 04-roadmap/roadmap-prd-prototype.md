@@ -75,10 +75,96 @@ Actual Now mix: **70 Core: 1 of 2 (50%) · 20 Adjacent: 1 of 2 (50%) · 10 Explo
 
 _The key elements of your simplified PRD._
 
-_____
+**Compliance Checklist v1 (B1a)** · Author: Amanda Garcia-Waters · Status: Draft · Target: High-Fidelity Prototype
+
+### 1. The Big Picture
+
+**Vision:** A driver finishes the daily compliance checklist by confirming pre-filled answers in one pass, not by re-entering them.
+
+**Press release (draft):**
+
+Drivers on the RouteLogic Velocity pilot accounts no longer key in their compliance checklist from scratch. The checklist now fills itself from each driver's route and stop data, and the driver reviews one screen, changes only what is wrong or missing, and submits. Compliance used to take 14.6 minutes a day across several screens. Pilot drivers now confirm most answers with a single tap.
+
+When the route data is missing or fails to load, nothing blocks the driver. Every field becomes an editable entry on the same screen, and the checklist still submits. A broken pre-fill means the driver types the answers, not that they text the dispatcher to get the checklist accepted.
+
+**Success metrics:**
+- **Primary:** average daily compliance step time, measured from checklist open to submit, goes from **14.6 min to 7 min or less** (about a 50% reduction). This is the largest share of the 31 → 15 min daily workaround target.
+- **Guardrail:** NPS must not drop from the current baseline across the 4-week, 3-account pilot.
+
+### 2. The Details
+
+**User stories**
+
+1. **As a** frontline driver finishing a route, **I want** the compliance checklist pre-filled from my route and stop data, **so that** I confirm answers instead of re-entering them.
+   - Given all required fields can be pre-filled, when I open the checklist, then I can submit with no edits and no more than one tap on Submit.
+   - Given a field is pre-filled, when I see it, then it shows its value and a "Pre-filled" label.
+2. **As a** frontline driver with one hand free in the rain, **I want** the whole checklist on one screen with one submit action, **so that** I never tap through several steps to finish it.
+   - Given the checklist is open, when I look at it, then every item is visible on one screen (no multi-step wizard) and Submit is always visible.
+3. **As a** frontline driver whose route data is missing or wrong, **I want** every affected field to become an editable entry on the same screen, **so that** a broken pre-fill never stops my checklist from being submitted.
+   - Given a field has no source value, then it shows empty with a "Needs input" tag.
+   - Given the pre-fill source fails to load, then the banner "Pre-fill unavailable, enter values" appears, all fields become editable, and Submit still works once required fields are filled.
+
+**Screens to build (exactly 3)**
+
+1. **Entry point: End-of-route summary.** A "Complete compliance" button on the route summary, shown once the route's last stop is complete. Shows "N items pre-filled, M need input". If pre-fill failed, shows "Manual entry needed" instead.
+2. **Feature core: Checklist screen.** One screen with every compliance item. Each pre-filled item shows its value, a "Pre-filled" label, and a one-tap "Edit" control. Items with no source value show an empty field and a "Needs input" tag. A banner appears when the pre-fill is unavailable. A full-width "Submit checklist" button is always visible at the bottom.
+3. **Success/confirmation.** "Checklist submitted" with the submit timestamp, the time taken, and a read-only list of each recorded value marked Pre-filled or Manual. A "Back to route" button returns to the route summary.
+
+**Functional requirements (from Must have)**
+
+1. At least 90% of compliance fields on pilot accounts are pre-filled from route and stop data.
+2. All compliance items render on one screen. Submit is visible without scrolling on a standard phone.
+3. A driver who accepts all pre-filled values can submit in one tap, with no other interaction.
+4. Any field with a missing, null, or invalid pre-fill value renders as an editable field tagged "Needs input". No field is hidden.
+5. If the pre-fill source fails to load, the screen switches to full manual entry within 2 seconds, and Submit remains enabled once required fields are filled.
+6. Submit is never blocked by a pre-fill error. Zero submissions are rejected for a pre-fill cause.
+7. Each submitted record stores start time, submit time, and the source (Pre-filled or Manual) of every field, so the pilot can measure the 14.6-minute baseline.
+
+**Smart behaviors (If/Then)**
+
+| Situation | Outcome |
+|---|---|
+| Every field has a source value from today's route and stop data | Every field shows as Pre-filled. The driver submits in one tap. |
+| A field has no source value (null or empty) | The field shows empty with "Needs input". Submit stays enabled and the record marks that field as Manual. |
+| A pre-filled value fails validation (for example, not in the allowed list) | The field is treated as "Needs input". The rejected value appears as a hint and is never auto-submitted. |
+| The pre-fill source fails to load | All fields switch to manual entry, the banner appears, and Submit works once required fields are filled. |
+| The driver edits a pre-filled value | The field is marked Manual in the record, and the original pre-filled value stays visible in the log. |
+| The route has zero stops | The checklist opens in full manual mode with no values inferred. |
+
+**Technical constraints (what not to build)**
+- No external APIs. Pre-fill reads data already loaded in the app's state.
+- No login or new sign-in screen. Use the driver's existing session.
+- State with `useState` only. No Redux, context providers, or persistence libraries.
+- No offline submit queue, no retry queue, and no new backend endpoints.
+- No AI generation of values. Pre-fill copies stored values only.
+
+### 3. The Logistics
+
+**Features out (from Won't have)**
+- Audit trail PDF export (B9, cut)
+- Smart daily report auto-fill (B2, Later)
+- Coordinator review queue for submitted checklists
+- Offline submit and retry queue (BUG-2050, BUG-2061)
+- Free-text notes
+- External compliance system or API integrations
+
+**Edge cases**
+- **Submit with no signal:** the submit fails, all entered values stay on screen, and the message reads "Not sent. Tap to retry." Values are never cleared.
+- **Stops still open at checklist time:** show a warning ("2 stops still open") but do not block submit, per Must have 6.
+- **Long route (40+ stops, BUG-2031 threshold):** the checklist reads pre-computed counts and never loops the full stop list, so the screen does not crash.
+- **Hallucination guard:** every pre-filled value must trace to a named source field. A value with no traceable source is treated as "Needs input" and is never shown as Pre-filled.
+
+**Decision log (scope-protecting choices)**
+1. **Deterministic copy, not AI generation, for pre-fill.** Compliance answers must be traceable to source data, so v1 copies stored values and never generates them. Cost: fewer fields can be pre-filled than an AI approach could cover.
+2. **Never block submit on a pre-fill error.** Pre-fill failures fall back to manual entry instead of gating the driver. Cost: some manually typed values may be wrong. Mitigation: every record stores the source of each field, so the pilot can audit Manual against Pre-filled.
+
+**Evals (targets proposed for the designer and CS lead to confirm)**
+1. **Pre-fill accuracy:** at least 90% of pre-filled values are submitted without edit on pilot accounts.
+2. **Time on task:** median compliance step time from checklist open to submit is 7 min or less per driver per day, down from 14.6 min.
+3. **Safety triggers:** 0 submissions contain a value that cannot be traced to a source field, and 0 submissions are blocked by a pre-fill error. In forced-failure test runs, the manual fallback works in 100% of cases.
 
 ## Wireframes / prototype
 
 _A visual or interactive model of your proposed solution._
 
-_[screenshot or link to your prototype]_
+Prototype: `04-roadmap/prototype.html` (open locally in a browser). It walks the three Compliance Checklist v1 screens: route summary entry, the one-screen checklist with pre-filled and "Needs input" items, and the submit confirmation. A "Simulate pre-fill failure" toggle shows the manual fallback, where every field becomes an entry and submit still works.
