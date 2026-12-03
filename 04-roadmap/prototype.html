@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compliance Checklist v1 · Prototype (B1a)</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f1f5f9; --card: #ffffff; --border: #94a3b8;
+    --text: #0f172a; --muted: #334155; --accent: #1e40af; --accent-text: #ffffff;
+    --pre-bg: #dbeafe; --pre-fg: #1e3a8a;
+    --need-bg: #fef3c7; --need-fg: #78350f;
+    --manual-bg: #e2e8f0; --manual-fg: #1e293b;
+    --warn-bg: #fee2e2; --warn-fg: #7f1d1d;
+    --ok-bg: #dcfce7; --ok-fg: #14532d;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a; --surface: #1e293b; --card: #1e293b; --border: #64748b;
+    --text: #f1f5f9; --muted: #cbd5e1; --accent: #93c5fd; --accent-text: #0f172a;
+    --pre-bg: #1e3a8a; --pre-fg: #dbeafe;
+    --need-bg: #78350f; --need-fg: #fef3c7;
+    --manual-bg: #334155; --manual-fg: #f1f5f9;
+    --warn-bg: #7f1d1d; --warn-fg: #fee2e2;
+    --ok-bg: #14532d; --ok-fg: #dcfce7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  header h1 { font-size: 1rem; margin: 0; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 8px 12px; min-height: 44px; }
+  button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: 1; color: var(--muted); cursor: not-allowed; border-style: dashed; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  main { max-width: 480px; margin: 0 auto; padding: 16px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  h2 { font-size: 1.2rem; margin: 4px 0 8px; }
+  .muted { color: var(--muted); font-size: 0.92rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+  .tag.pre { background: var(--pre-bg); color: var(--pre-fg); }
+  .tag.need { background: var(--need-bg); color: var(--need-fg); }
+  .tag.manual { background: var(--manual-bg); color: var(--manual-fg); }
+  .banner { padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; font-size: 0.92rem; }
+  .banner.warn { background: var(--warn-bg); color: var(--warn-fg); }
+  .banner.ok { background: var(--ok-bg); color: var(--ok-fg); }
+  .item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--card); }
+  .item .label { font-weight: 600; }
+  .item .src { font-size: 0.85rem; color: var(--muted); }
+  .item .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 8px; }
+  input[type="text"] { font: inherit; width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+  .hint { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+  .submit-bar { position: sticky; bottom: 0; background: var(--bg); padding: 12px 0 4px; }
+  .submit-bar button { width: 100%; }
+  .summary-row { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+  .summary-row:last-child { border-bottom: 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  label.toggle-row { display: flex; gap: 8px; align-items: center; font-size: 0.92rem; }
+  label.toggle-row input { width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Compliance Checklist v1 · Prototype (B1a)</h1>
+  <div class="controls">
+    <label class="toggle-row"><input type="checkbox" id="failToggle"> Simulate pre-fill failure</label>
+    <button id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+
+<main>
+  <!-- Screen 1: entry point -->
+  <section class="screen active" id="s1" aria-labelledby="s1h">
+    <h2 id="s1h">Route 14 · Summary</h2>
+    <p class="muted">All 42 stops complete. Last stop marked delivered 5:48 PM.</p>
+    <div class="card">
+      <p id="s1count" style="margin:0 0 12px;"></p>
+      <button class="primary" id="startBtn" type="button" style="width:100%;">Complete compliance</button>
+    </div>
+  </section>
+
+  <!-- Screen 2: checklist core -->
+  <section class="screen" id="s2" aria-labelledby="s2h">
+    <h2 id="s2h">Compliance checklist</h2>
+    <div id="s2banner"></div>
+    <div id="items"></div>
+    <div class="submit-bar">
+      <p class="hint" id="s2status" aria-live="polite"></p>
+      <button class="primary" id="submitBtn" type="button">Submit checklist</button>
+    </div>
+  </section>
+
+  <!-- Screen 3: confirmation -->
+  <section class="screen" id="s3" aria-labelledby="s3h">
+    <div class="banner ok" role="status">Checklist submitted</div>
+    <h2 id="s3h">Recorded answers</h2>
+    <p class="muted" id="s3meta"></p>
+    <div class="card" id="s3list"></div>
+    <button class="primary" id="backBtn" type="button" style="width:100%;">Back to route</button>
+  </section>
+</main>
+
+<script>
+(function () {
+  // Sample route data. In the product these come from the route and stop data already loaded in app state.
+  var ROUTE = { vehicleId: "VAN-208", shiftStart: "7:02 AM", stopsDone: 42, stopsOpen: 0, exceptions: "None" };
+
+  // Each item has a source and a pre-fill value. A null value means no source data, so the driver must enter it.
+  var ITEMS = [
+    { key: "driver", label: "Driver ID", source: "Session", value: "DRV-3317" },
+    { key: "vehicle", label: "Vehicle", source: "Route header", value: ROUTE.vehicleId },
+    { key: "shift", label: "Shift start", source: "Route header", value: ROUTE.shiftStart },
+    { key: "stops", label: "Stops completed", source: "Stop data", value: String(ROUTE.stopsDone) },
+    { key: "exceptions", label: "Exceptions reported", source: "Stop data", value: ROUTE.exceptions },
+    { key: "inspection", label: "Vehicle inspection note", source: "No source data", value: null }
+  ];
+
+  var state = { started: null, values: {}, manual: {}, submitted: null };
+
+  function $(id) { return document.getElementById(id); }
+
+  function showScreen(id) {
+    ["s1", "s2", "s3"].forEach(function (s) { $(s).classList.toggle("active", s === id); });
+    window.scrollTo(0, 0);
+  }
+
+  function failing() { return $("failToggle").checked; }
+
+  // Pre-fill only copies stored values. A null or failed source is never filled in.
+  function prefillValue(item) {
+    if (failing()) return null;
+    return item.value;
+  }
+
+  function resetState() {
+    state.started = null;
+    state.submitted = null;
+    state.values = {};
+    state.manual = {};
+    ITEMS.forEach(function (it) {
+      var pv = prefillValue(it);
+      state.values[it.key] = pv;
+      state.manual[it.key] = pv === null;
+    });
+  }
+
+  function renderEntry() {
+    var pre = ITEMS.filter(function (it) { return state.values[it.key] !== null && state.values[it.key] !== undefined; }).length;
+    var need = ITEMS.length - pre;
+    $("s1count").textContent = failing()
+      ? "Manual entry needed: pre-fill is unavailable for all " + ITEMS.length + " items."
+      : pre + " items pre-filled, " + need + " need input.";
+  }
+
+  function renderChecklist() {
+    var banner = $("s2banner");
+    banner.innerHTML = "";
+    if (failing()) {
+      var b = document.createElement("div");
+      b.className = "banner warn";
+      b.setAttribute("role", "alert");
+      b.textContent = "Pre-fill unavailable. Enter values below. You can still submit.";
+      banner.appendChild(b);
+    }
+    var wrap = $("items");
+    wrap.innerHTML = "";
+    ITEMS.forEach(function (it) {
+      var val = state.values[it.key];
+      var needs = val === null || val === undefined || val === "";
+      var isManual = state.manual[it.key];
+      var box = document.createElement("div");
+      box.className = "item";
+
+      var top = document.createElement("div");
+      top.className = "row";
+      var lab = document.createElement("span");
+      lab.className = "label";
+      lab.textContent = it.label;
+      top.appendChild(lab);
+      var tag = document.createElement("span");
+      if (needs) { tag.className = "tag need"; tag.textContent = "Needs input"; }
+      else if (isManual) { tag.className = "tag manual"; tag.textContent = "Manual"; }
+      else { tag.className = "tag pre"; tag.textContent = "Pre-filled"; }
+      top.appendChild(tag);
+      box.appendChild(top);
+
+      var src = document.createElement("div");
+      src.className = "src";
+      src.textContent = "Source: " + it.source;
+      box.appendChild(src);
+
+      var inputId = "in-" + it.key;
+      if (needs || isManual) {
+        var input = document.createElement("input");
+        input.type = "text";
+        input.id = inputId;
+        input.value = val || "";
+        input.setAttribute("aria-label", it.label);
+        input.placeholder = "Enter " + it.label.toLowerCase();
+        input.addEventListener("input", function () {
+          state.values[it.key] = input.value.trim() === "" ? null : input.value;
+          state.manual[it.key] = true;
+          updateSubmit();
+          var t = box.querySelector(".tag");
+          if (state.values[it.key] === null) { t.className = "tag need"; t.textContent = "Needs input"; }
+          else { t.className = "tag manual"; t.textContent = "Manual"; }
+        });
+        box.appendChild(input);
+      } else {
+        var row = document.createElement("div");
+        row.className = "row";
+        var v = document.createElement("span");
+        v.textContent = val;
+        row.appendChild(v);
+        var edit = document.createElement("button");
+        edit.type = "button";
+        edit.textContent = "Edit";
+        edit.setAttribute("aria-label", "Edit " + it.label);
+        edit.addEventListener("click", function () {
+          state.manual[it.key] = true;
+          renderChecklist();
+          var inp = $(inputId);
+          if (inp) inp.focus();
+        });
+        row.appendChild(edit);
+        box.appendChild(row);
+      }
+      wrap.appendChild(box);
+    });
+    updateSubmit();
+  }
+
+  function requiredMissing() {
+    return ITEMS.filter(function (it) {
+      var v = state.values[it.key];
+      return v === null || v === undefined || v === "";
+    }).length;
+  }
+
+  function updateSubmit() {
+    var missing = requiredMissing();
+    $("submitBtn").disabled = missing > 0;
+    $("s2status").textContent = missing > 0
+      ? missing + " item" + (missing === 1 ? "" : "s") + " need input before you can submit."
+      : "All items ready. Submit when you're done.";
+  }
+
+  function submit() {
+    state.submitted = new Date();
+    renderConfirmation();
+    showScreen("s3");
+  }
+
+  function renderConfirmation() {
+    var mins = state.started ? Math.max(1, Math.round((state.submitted - state.started) / 60000)) : 0;
+    var t = state.submitted.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    $("s3meta").textContent = "Submitted at " + t + ". Time on task: " + mins + " min (demo timer).";
+    var list = $("s3list");
+    list.innerHTML = "";
+    ITEMS.forEach(function (it) {
+      var row = document.createElement("div");
+      row.className = "summary-row";
+      var l = document.createElement("span");
+      l.textContent = it.label;
+      var r = document.createElement("span");
+      var manual = state.manual[it.key];
+      r.textContent = state.values[it.key] + " (" + (manual ? "Manual" : "Pre-filled") + ")";
+      row.appendChild(l);
+      row.appendChild(r);
+      list.appendChild(row);
+    });
+  }
+
+  $("startBtn").addEventListener("click", function () {
+    resetState();
+    state.started = new Date();
+    renderChecklist();
+    showScreen("s2");
+  });
+  $("submitBtn").addEventListener("click", submit);
+  $("backBtn").addEventListener("click", function () {
+    renderEntry();
+    showScreen("s1");
+  });
+  $("failToggle").addEventListener("change", function () {
+    renderEntry();
+  });
+
+  // Theme toggle. Starts from the OS preference.
+  var root = document.documentElement;
+  var themeBtn = $("themeToggle");
+  function setTheme(t) {
+    root.setAttribute("data-theme", t);
+    themeBtn.textContent = t === "dark" ? "Light mode" : "Dark mode";
+    themeBtn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+  }
+  setTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  themeBtn.addEventListener("click", function () {
+    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  resetState();
+  renderEntry();
+})();
+</script>
+</body>
+</html>
