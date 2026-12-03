@@ -30,7 +30,8 @@
   .controls { display: flex; gap: 8px; flex-wrap: wrap; }
   button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 8px 12px; min-height: 44px; }
   button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
-  button:disabled { opacity: 1; color: var(--muted); cursor: not-allowed; border-style: dashed; }
+  button:disabled { cursor: not-allowed; border-style: dashed; }
+  button.primary:disabled { background: var(--surface); color: var(--text); border-color: var(--muted); }
   button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   main { max-width: 480px; margin: 0 auto; padding: 16px; }
   .screen { display: none; }
@@ -104,13 +105,14 @@
 <script>
 (function () {
   // Sample route data. In the product these come from the route and stop data already loaded in app state.
-  var ROUTE = { vehicleId: "VAN-208", shiftStart: "7:02 AM", stopsDone: 42, stopsOpen: 0, exceptions: "None" };
+  var ROUTE = { vehicleId: "VAN-208", shiftStart: "7:02 AM", shiftDuration: "10 h 46 min", stopsDone: 42, stopsOpen: 0, exceptions: "None" };
 
   // Each item has a source and a pre-fill value. A null value means no source data, so the driver must enter it.
   var ITEMS = [
     { key: "driver", label: "Driver ID", source: "Session", value: "DRV-3317" },
     { key: "vehicle", label: "Vehicle", source: "Route header", value: ROUTE.vehicleId },
     { key: "shift", label: "Shift start", source: "Route header", value: ROUTE.shiftStart },
+    { key: "duration", label: "Shift / route duration", source: "Route header", value: ROUTE.shiftDuration },
     { key: "stops", label: "Stops completed", source: "Stop data", value: String(ROUTE.stopsDone) },
     { key: "exceptions", label: "Exceptions reported", source: "Stop data", value: ROUTE.exceptions },
     { key: "inspection", label: "Vehicle inspection note", source: "No source data", value: null }
@@ -283,8 +285,12 @@
     renderEntry();
     showScreen("s1");
   });
+  // Changing the mode restarts the flow from the route summary, so the checklist
+  // always reflects the chosen mode. Any answers entered so far are discarded.
   $("failToggle").addEventListener("change", function () {
+    resetState();
     renderEntry();
+    showScreen("s1");
   });
 
   // Theme toggle. Starts from the OS preference.
