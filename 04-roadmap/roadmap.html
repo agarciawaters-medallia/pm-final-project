@@ -87,7 +87,7 @@
 <header>
   <div>
     <h1>RouteLogic Velocity · Roadmap</h1>
-    <p class="sub">Frontline Driver · Primary metric: time lost to workarounds, 31 → 15 min/day · Guardrail: NPS must not drop</p>
+    <p class="sub">Frontline Driver · Primary metric: time lost to workarounds, 31 → 15 min/day · Guardrail: Driver CSAT for compliance (2.8 of 5.0) must not drop</p>
   </div>
   <button class="toggle" id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
 </header>
@@ -125,8 +125,8 @@
     { id: "B1a", feature: "One-Click Compliance Checklist (v1, pre-filled)", value: 5, effort: 3, quadrant: "Major Project", bucket: "core", lane: "now",
       rationale: "Targets the 14.6-min compliance step, the largest single time sink in the backlog. v1 pre-fills from route data so drivers confirm instead of typing.",
       ships: "A pre-filled compliance checklist that drivers confirm and submit, on the three pilot accounts.",
-      done: "Pilot is in week 4, compliance step time is measured against the 14.6-min baseline, and the NPS guardrail holds.",
-      metric: "M3 primary: time lost to workarounds (31 → 15 min/day). Guardrail: NPS." },
+      done: "Pilot is in week 4, compliance step time is measured against the 14.6-min baseline, and the Driver CSAT guardrail holds.",
+      metric: "M3 primary: time lost to workarounds (31 → 15 min/day). Guardrail: Driver CSAT, Compliance (2.8 of 5.0)." },
     { id: "B6", feature: "Driver Alert Notifications (route-change and compliance-flag pushes)", value: 4, effort: 2, quadrant: "Quick Win", bucket: "adjacent", lane: "now",
       rationale: "Drivers learn about route changes and compliance flags from a push instead of texting the dispatcher to check; low effort on existing push infrastructure. Does not fix the routing accuracy problem (BUG-2068).",
       ships: "Push alerts to pilot drivers when a route changes or a compliance flag is raised. Not in this cut: alert preferences, quiet hours, or a dispatcher-side composer.",
@@ -141,7 +141,7 @@
       scope: "Proposed for the designer and CS lead to confirm.",
       included: "One screen built from the driver's route data showing stops completed, stops still open (address and sequence), and stops skipped or failed, each with a reason the driver picks from a fixed list. One \"Confirm handoff\" tap sends the summary to the dispatcher, who sees a read-only summary with nothing to fill in.",
       excluded: "The multi-step guided flow, free-text notes, photos, dispatcher actions on exceptions, a receiver acknowledgment step, and offline use. The summary needs a signal, so the blank-route problem (UXR-06/BUG-2050) still applies.",
-      done: "Pilot handoffs are submitted in-app for the whole pilot, handoff time is measured against the ~6.8 min/day baseline, and the NPS guardrail holds.",
+      done: "Pilot handoffs are submitted in-app for the whole pilot, handoff time is measured against the ~6.8 min/day baseline, and the Driver CSAT guardrail holds.",
       metric: "M3 primary: time lost to workarounds (31 → 15 min/day)." },
     { id: "B3", feature: "Shift Handoff Wizard (full guided flow)", value: 5, effort: 3, quadrant: "Major Project", bucket: "core", lane: "later",
       rationale: "Full guided handoff with an exceptions step; waits on B3a v1 feedback. Biggest backlog time saving after B1a.",

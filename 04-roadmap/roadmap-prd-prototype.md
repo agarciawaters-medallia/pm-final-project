@@ -6,7 +6,7 @@
 
 ## Roadmap
 
-_Initiative: Velocity · Persona: Frontline Driver · Primary metric (M3): avg. daily time lost to workarounds, 31 → 15 min (−50%) · Guardrail: NPS must not drop · Pilot: 4 weeks, 3 accounts, 2 eng + 1 designer + 1 CS lead._
+_Initiative: Velocity · Persona: Frontline Driver · Primary metric (M3): avg. daily time lost to workarounds, 31 → 15 min (−50%) · Guardrail: Driver CSAT for compliance (2.8 of 5.0) must not drop · Pilot: 4 weeks, 3 accounts, 2 eng + 1 designer + 1 CS lead._
 
 ### Scoring
 
@@ -34,7 +34,7 @@ Value and Effort are 1–5. Quadrant: Value 4–5 = high value; Effort 1–2 = l
 
 Two slots: one major project (first shippable version) and one quick win. Estimates are unvalidated and need the engineers' review.
 
-- **B1a · One-Click Compliance Checklist, v1 (Major Project).** Ships: a pre-filled compliance checklist that drivers confirm and submit, on the three pilot accounts. Done: pilot is in week 4, compliance step time is measured against the 14.6-min baseline, and the NPS guardrail holds.
+- **B1a · One-Click Compliance Checklist, v1 (Major Project).** Ships: a pre-filled compliance checklist that drivers confirm and submit, on the three pilot accounts. Done: pilot is in week 4, compliance step time is measured against the 14.6-min baseline, and the Driver CSAT guardrail holds.
 - **B6 · Driver Alert Notifications, route-change and compliance-flag pushes (Quick Win).** Ships: push alerts to pilot drivers when a route changes or a compliance flag is raised, using existing push infrastructure. Not in this cut: alert preferences, quiet hours, or a dispatcher-side composer. Done: pilot drivers on all three accounts receive both alert types, and dispatcher texts about route changes are compared with the pre-pilot count.
 
 ### Next
@@ -43,7 +43,7 @@ Two slots: one major project (first shippable version) and one quick win. Estima
 - **B3a · Shift Handoff Summary, v1 (Quick Win).** Scope, proposed for the designer and CS lead to confirm:
   - **Included in v1:** one screen built from the driver's route data showing stops completed, stops still open (address and sequence), and stops skipped or failed, each with a reason the driver picks from a fixed list. One "Confirm handoff" tap sends the summary to the dispatcher. The dispatcher sees a read-only summary, with nothing to fill in.
   - **Not in v1:** the multi-step guided flow, free-text notes, photos, dispatcher actions on exceptions, a receiver acknowledgment step, and offline use. The summary needs a signal, so the blank-route problem (UXR-06/BUG-2050) still applies.
-  - **Done when:** pilot handoffs are submitted in-app for the whole pilot, handoff time is measured against the ~6.8 min/day baseline, and the NPS guardrail holds.
+  - **Done when:** pilot handoffs are submitted in-app for the whole pilot, handoff time is measured against the ~6.8 min/day baseline, and the Driver CSAT guardrail holds.
 
 ### Later
 
@@ -89,7 +89,7 @@ When the route data is missing or fails to load, nothing blocks the driver. Ever
 
 **Success metrics:**
 - **Primary:** average daily compliance step time, measured from checklist open to submit, goes from **14.6 min to 7 min or less** (about a 50% reduction). This is the largest share of the 31 → 15 min daily workaround target.
-- **Guardrail:** NPS must not drop from the current baseline across the 4-week, 3-account pilot.
+- **Guardrail:** Driver CSAT for the Compliance cluster (5.0 scale) must not drop below the 2.8 baseline across the 4-week, 3-account pilot.
 
 ### 2. The Details
 
