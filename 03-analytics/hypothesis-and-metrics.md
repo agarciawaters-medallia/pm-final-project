@@ -18,7 +18,7 @@
 
 ## Finalized product hypothesis
 
-> Based on reported driver feedback (UXR-01, UXR-03, UXR-05, UXR-06) and the 31 min of daily time lost to manual workarounds, I believe that solving route accuracy, stop-completion speed, and offline availability for **Frontline Drivers** will result in **increased satisfaction and reduced churn**, as measured by a **50% reduction in average daily time lost** to workarounds (31 min to 15 min). I will protect **NPS** and make an initial pivot decision after **30 days** and a go/no-go decision after **90 days**.
+> Based on reported driver feedback (UXR-01, UXR-03, UXR-05, UXR-06) and the 31 min of daily time lost to manual workarounds, I believe that solving route accuracy, stop-completion speed, and offline availability for **Frontline Drivers** will result in **increased satisfaction and reduced churn**, as measured by a **50% reduction in average daily time lost** to workarounds (31 min to 15 min). I will protect **Driver CSAT for compliance** (baseline 2.8 of 5.0; must not drop) and make an initial pivot decision after **30 days** and a go/no-go decision after **90 days**.
 
 ## Success metrics
 
@@ -26,7 +26,7 @@
 |---|---|---|---|
 | Accounts citing complexity as a churn reason | North-star (outcome) | Reduce from **4 of 5** accounts to **2 of 5** accounts | Tests whether removing driver friction keeps high-value enterprise customers from moving to leaner alternatives. |
 | Avg. daily time lost to workarounds | Leading indicator (initiative) | **50% reduction**, from 31 min to 15 min per day | Direct measure of the administrative burden drivers currently absorb outside the platform. Primary signal for the 30-day pivot and 90-day go/no-go. |
-| NPS | Guardrail (product) | Must not drop from current baseline | Protects the existing customer base while the friction fixes ship. |
+| Driver CSAT, Compliance cluster (5.0 scale) | Guardrail (product) | Must not drop below baseline of **2.8** | Protects driver satisfaction with compliance while the friction fixes ship. |
 
 ## Decision window
 
