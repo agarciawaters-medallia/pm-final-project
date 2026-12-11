@@ -46,7 +46,7 @@ _Read your hook back as a skeptical stakeholder. If you don't feel the urgency, 
 
 ## 7. Finalized hypothesis _(complete in Module 3)_
 
-> We must solve the risk of customer churn by addressing the administrative burden of using RouteLogic, so customers stop seeking alternate execution paths due to friction in completing core tasks.
+> Based on reported driver feedback (UXR-01, UXR-03, UXR-05, UXR-06) and the 31 min of daily time lost to manual workarounds, I believe that solving route accuracy, stop-completion speed, and offline availability for Frontline Drivers will result in increased satisfaction and reduced churn, as measured by a 50% reduction in average daily time lost to workarounds (31 min to 15 min). I will protect Driver CSAT for compliance (baseline 2.8 of 5.0; must not drop) and make an initial pivot decision after 30 days and a go/no-go decision after 90 days.
 
 ## Link to full artifact
 
