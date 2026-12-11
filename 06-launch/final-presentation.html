@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fewer Workarounds, Faster Routes: RouteLogic Velocity (B2B) for Frontline Drivers (v2)</title>
+<style>
+@import url('../../../../../assets/fonts/ps-fonts.css');
+:root{--bg:#07162C;--fg:#ffffff;--muted:rgba(255,255,255,0.72);--line:rgba(255,255,255,0.10);--card:rgba(255,255,255,0.04);--acc:#3b82f6}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:'Saans',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.55}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,color-mix(in srgb,var(--acc) 14%,transparent) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 90% 90%,rgba(168,139,250,0.08) 0%,transparent 60%);pointer-events:none}
+main{position:relative;max-width:1100px;margin:0 auto;padding:72px 32px 40px}
+h1,h2{font-family:'Saans',sans-serif;letter-spacing:-0.01em;margin:0}
+a{color:var(--acc)}
+.hero{text-align:center;margin-bottom:88px}
+.badge{display:inline-block;font-size:11px;font-weight:900;letter-spacing:0.16em;text-transform:uppercase;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:999px;padding:6px 14px;margin-bottom:24px}
+.hero h1{font-size:clamp(40px,6.5vw,72px);font-weight:900;line-height:1.04;margin-bottom:20px;background:linear-gradient(135deg,#ffffff 0%,var(--acc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .who{font-size:16px;color:var(--muted);margin-bottom:26px}
+.cta{display:inline-block;background:var(--acc);color:#07162C;text-decoration:none;padding:12px 26px;border-radius:999px;font-weight:800;font-size:14px}
+section{margin-bottom:88px}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:0.18em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+section h2{font-size:clamp(28px,3.8vw,42px);font-weight:800;margin-bottom:10px}
+.lede{color:var(--muted);font-size:16px;max-width:720px;margin:0 0 30px}
+.grid{display:flex;flex-direction:column;gap:24px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 12px}
+.col{background:var(--card);border:1px solid color-mix(in srgb,var(--col) 25%,transparent);border-radius:12px;padding:14px 16px}
+.col h4{margin-top:0}
+.col ul{padding-left:16px}
+.jmap{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:6px 0 12px}
+@media(max-width:800px){.cols3{grid-template-columns:1fr}}
+.m-card{background:var(--card);border:1px solid color-mix(in srgb,var(--col) 40%,transparent);border-radius:14px;overflow:hidden}
+.m-head{padding:16px 20px;background:linear-gradient(135deg,color-mix(in srgb,var(--col) 20%,transparent),transparent 75%);border-bottom:1px solid color-mix(in srgb,var(--col) 25%,transparent)}
+.m-num{font-size:11px;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;color:var(--col);margin-bottom:4px}
+.m-name{font-size:18px;font-weight:800}
+.m-body{padding:14px 20px 18px}
+.m-body p{margin:0 0 8px;font-size:14px}
+.m-body h4{font-size:12px;font-weight:900;letter-spacing:0.08em;text-transform:uppercase;color:var(--col);margin:14px 0 6px}.m-body h4:first-child{margin-top:0}
+.m-body ul{margin:0 0 8px;padding-left:18px;font-size:14px}.m-body li{margin-bottom:4px}
+.m-body ol{margin:0 0 8px;padding-left:18px;font-size:14px}.m-body ol li{margin-bottom:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 12px}
+.tbl th{text-align:left;font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--col);padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.note{font-size:12.5px;color:var(--muted);font-style:italic;margin:4px 0 8px}
+.in-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.in-card{background:var(--card);border:1px solid color-mix(in srgb,var(--col) 40%,transparent);border-radius:14px;padding:22px 24px}
+.in-card p{font-size:16px;font-weight:600;margin:0}
+.in-label{font-size:10.5px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:var(--col);margin-bottom:6px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:32px 20px;border-top:1px solid var(--line)}
+@media(max-width:800px){.in-grid{grid-template-columns:1fr}main{padding:56px 20px 30px}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero"><span class="badge">Product Management Foundations &middot; Final Project &middot; v2</span><h1>Fewer Workarounds, Faster Routes: RouteLogic Velocity (B2B) for Frontline Drivers</h1><p class="lede" style="margin:0 auto 14px;text-align:center">Reducing frontline driver manual workarounds from 31 to 15 minutes a day, starting with the One-Click Compliance Checklist</p><p class="who">Amanda Garcia-Waters</p><a class="cta" href="https://github.com/agarciawaters-medallia/pm-final-project" target="_blank" rel="noopener">View the repo &rarr;</a></section>
+
+<section><div class="eyebrow">How the pieces connect</div><h2>One release path, three measurement layers</h2><div class="grid">
+<div class="m-card" style="--col:#fbbf24"><div class="m-head"><div class="m-num">Layer 1 &middot; Long-term outcome</div><div class="m-name">Headline and north star</div></div><div class="m-body"><p><strong>Headline:</strong> reduce average daily manual workaround time per driver from <strong>31 to 15 minutes</strong> (16 minutes).</p><p><strong>North star:</strong> accounts citing complexity as a churn reason, from <strong>4 of 5</strong> to <strong>2 of 5</strong>.</p><p>Owned by the roadmap as a whole. Reviewed quarterly over 2&ndash;4 quarters, not as a go/no-go gate for any single feature.</p></div></div>
+<div class="m-card" style="--col:#22d3ee"><div class="m-head"><div class="m-num">Layer 2 &middot; Feature contribution</div><div class="m-name">One-Click Compliance Checklist v1</div></div><div class="m-body"><p>Cuts the compliance checklist step from <strong>14.6 to 7 minutes</strong> per driver per day, a contribution of <strong>7.6 minutes</strong> toward the 16-minute headline.</p><p>Tested in the pre-GA A/B test. Ship bar: <strong>20%</strong> reduction, with Driver CSAT held.</p></div></div>
+<div class="m-card" style="--col:#818cf8"><div class="m-head"><div class="m-num">Layer 3 &middot; Release path</div><div class="m-name">Test, launch, iterate</div></div><div class="m-body"><ol><li><strong>Pre-GA A/B test</strong>, 30 days (Module 5). Decision: SHIP, PIVOT, or STOP.</li><li><strong>GA launch</strong> to all accounts and drivers, Week -1 to Week 4 (Module 6). Decision at Week 2 and Week 4.</li><li><strong>Phase 2 iterations</strong> on v1 (Module 4 roadmap).</li></ol><p class="note">A SHIP decision is the entry condition for GA.</p></div></div>
+</div></section>
+
+<section><div class="eyebrow">The product</div><h2>From problem to launch</h2><p class="lede">One product carried through every stage of the product development life cycle, one deliverable per module.</p><div class="grid">
+
+<div class="m-card" style="--col:#34d399"><div class="m-head"><div class="m-num">1 &middot; Module 1</div><div class="m-name">Problem Hook &amp; Value Proposition</div></div><div class="m-body"><h4>Chosen scenario</h4><p><strong>Path:</strong> RouteLogic Velocity (B2B)</p><h4>Users and buyers</h4><p><strong>Users:</strong> frontline drivers. <strong>Buyers:</strong> enterprise accounts and their admins.</p><h4>Value proposition (revised)</h4><p>For enterprise logistics accounts and the frontline drivers who use RouteLogic, we will consolidate and simplify core workflows, starting with compliance and shift handoff, to cut the 31 minutes a day drivers spend on manual workarounds to 15, because we need to retain high-value enterprise accounts before they move to leaner alternatives.</p><h4>Cold-read self-review</h4><table class="tbl" style="--col:#34d399"><tr><th>Question</th><th>Answer</th></tr><tr><td>Is the business risk high-stakes enough to justify a new initiative?</td><td>Yes. We are at risk of losing high-value enterprise accounts. Four of five accounts cite complexity as a churn reason.</td></tr><tr><td>Is the moment of misery systemic, or just an edge case?</td><td>Yes. Module 2 research documents recurring workarounds across dispatch, routing, and proof of delivery (UXR-01, -02, -03, -07).</td></tr><tr><td>Does the value proposition actually remove the obstacle?</td><td>Partly. The checklist contributes 7.6 of the 16 minutes. The rest depends on other roadmap initiatives (see Module 3).</td></tr></table></div></div>
+
+<div class="m-card" style="--col:#34d399"><div class="m-head"><div class="m-num">1 &middot; Module 3</div><div class="m-name">Data-Backed Hypothesis &amp; Success Metrics</div></div><div class="m-body"><h4>Persona and problem</h4><p><strong>Persona:</strong> Frontline Driver, a delivery driver on a daily route, often handling packages in bad weather with one hand free.</p><p><strong>Goal:</strong> Mark each stop complete quickly and accurately so the route moves on without slowing the delivery.</p><p><strong>Friction confirmed:</strong></p><ul><li><strong>Taps:</strong> Marking a stop delivered takes three taps across three screens. Drivers have started texting their dispatcher instead (UXR-01; BUG-2055).</li><li><strong>Routing accuracy:</strong> Optimized routes send drivers down closed roads and ignore loading docks and one-way streets. One driver overrides the route every day (UXR-05; BUG-2068).</li><li><strong>Availability:</strong> The app crashes on longer routes and loses every remaining stop, costing up to twenty minutes while the office reads the list aloud (UXR-03; BUG-2031). In low-signal areas the stop list does not load and the route is blank (UXR-06; BUG-2050).</li></ul><p><strong>Quantitative signal:</strong> 31 min of daily time lost to manual workarounds, a 3.4x increase compared with the same metric two years ago. Compliance CSAT is 2.8, the lowest score for drivers on the CSAT heatmap.</p>
+
+<h4>Hypothesis</h4><p>We believe that pre-filling the compliance checklist from route and stop data for frontline drivers will cut checklist time from 14.6 to 7 minutes a day. That is 7.6 of the 16 minutes we need to remove from manual workarounds (31 to 15). We will protect Driver CSAT (compliance) at or above 2.8. The pre-GA test decides whether we ship; GA metrics decide whether we scale.</p>
+
+<h4>Success metrics</h4>
+<table class="tbl" style="--col:#34d399"><tr><th>Layer</th><th>Metric</th><th>Target</th><th>Window</th></tr>
+<tr><td><strong>Headline</strong> (long-term outcome)</td><td>Average daily manual workaround time per driver</td><td>31 &rarr; 15 min/day (16 min)</td><td>Quarterly, across phases</td></tr>
+<tr><td><strong>North star</strong> (long-term outcome)</td><td>Accounts citing complexity as a churn reason</td><td>4 of 5 &rarr; 2 of 5 accounts. Directional, given the five-account base.</td><td>2&ndash;4 quarters</td></tr>
+<tr><td><strong>Feature</strong> (contribution)</td><td>Compliance checklist step time, per driver per day</td><td>14.6 &rarr; 7 min (7.6 min contribution)</td><td>Pre-GA test; then monitored after GA</td></tr>
+<tr><td><strong>Guardrail</strong></td><td>Driver CSAT, compliance cluster (5.0 scale)</td><td>At or above 2.8</td><td>Continuous</td></tr>
+</table>
+
+</div></div>
+
+<div class="m-card" style="--col:#22d3ee"><div class="m-head"><div class="m-num">2 &middot; Module 2</div><div class="m-name">Competitive Analysis &amp; Journey Map</div></div><div class="m-body"><div class="col" style="--col:#22d3ee"><h4>Persona, goal, and friction</h4><ul><li><strong>Role, who are you solving for?:</strong> Frontline Driver. A delivery driver on a daily route, often handling packages in bad weather with one hand free.</li><li><strong>Goal, what is this user ultimately trying to achieve?:</strong> Mark each stop complete quickly and accurately so the route moves on without slowing the delivery.</li><li><strong>Friction, the main barrier (moment of misery) stopping them:</strong></li><li><strong>Taps:</strong> Marking a stop delivered takes three taps across three screens. Drivers in the rain, at a doorstep, with a package in hand have started texting their dispatcher instead (UXR-01; BUG-2055).</li><li><strong>Routing accuracy:</strong> Optimized routes send drivers down closed roads and ignore loading docks and one-way streets. One driver overrides the route every day (UXR-05; BUG-2068).</li><li><strong>Availability:</strong> The app crashes on longer routes and loses every remaining stop, which can cost twenty minutes while the office reads the list aloud (UXR-03; BUG-2031). In low-signal areas the stop list does not load, and the route is blank (UXR-06; BUG-2050).</li><li><strong>External tools the user is forced to use:</strong> Off-platform channels: SMS, driver knowledge and paper maps, phone calls.</li></ul></div><div class="col" style="--col:#fbbf24"><h4>The process: 3&ndash;5 manual steps</h4><p>1. <strong>Texting the dispatcher instead of marking a stop delivered.</strong> Steps (from UXR-01):</p><ul><li>Arrive at the doorstep in rain, holding a package.</li><li>Attempt the three-tap, three-screen completion flow.</li><li>Abandon the app and send a text to the dispatcher confirming the delivery.</li><li>Continue to the next stop.</li></ul><p>2. <strong>Manually overriding optimized routes.</strong> Steps (inferred; UXR-05 states the override happens daily but does not describe it):</p><ul><li>Receive the optimized route.</li><li>Recognize a closed road, loading dock, or one-way restriction the optimizer does not know about.</li><li>Reroute by hand, relying on personal knowledge of the area.</li><li>Repeat this every day, since local overrides cannot be saved (BUG-2068).</li></ul><p>3. <strong>Keeping a paper manifest and route screenshots.</strong> Steps (from UXR-06 and UXR-12):</p><ul><li>Each morning, screenshot the route while connected.</li><li>Carry the screenshot or a paper manifest into low-signal areas.</li><li>Work from the static copy, with no way to receive updates or record completion in the app.</li><li>Record completions on paper or by phone, then reconcile later.</li></ul><p>4. <strong>The office reading the route aloud after a crash.</strong> Steps (from UXR-03):</p><ul><li>The app crashes mid-route and the remaining stops are lost.</li><li>The driver calls the office.</li><li>Someone at the office reads the stops from a screen.</li><li>The driver writes them down or memorizes them, with about twenty minutes lost.</li></ul></div><div class="col" style="--col:#a78bfa"><h4>Core frustration and evidence</h4><ul><li><strong>Core frustration, where the process feels most &quot;broken&quot;:</strong></li><li><strong>The route vanishes mid-shift (most severe).</strong> The app crashes on longer routes and the remaining stops are gone. The driver has to call the office and wait while someone reads the list aloud, which costs about twenty minutes (UXR-03; BUG-2031, Critical). The data existed a moment earlier, so the loss feels arbitrary.</li><li><strong>The route is wrong and nothing says so.</strong> A reassignment takes 8&ndash;15 minutes to reach the driver, with no push notification. The driver drives the old route, sometimes the wrong way, before finding out (UXR-02; BUG-2044, Critical). The app shows a confident, current-looking route that is stale.</li><li><strong>The photo appears to succeed and then doesn&#39;t.</strong> About 35% of proof-of-delivery uploads fail on weak signal. The app gives no retry and no confirmation, so the driver cannot tell whether the delivery is recorded and retakes the photo, sometimes three times (UXR-07; BUG-2061, High).</li><li><strong>The evidence, a quote or behavior from the research that proves this:</strong></li><li><strong>Mid-route crash: lost stops.</strong> Quote (UXR-03, driver): &quot;The app crashed mid-route and lost my remaining stops. I had to call the office to read them to me off a screen. Twenty minutes gone.&quot;</li><li>Observed (BUG-2031, Critical): crashes on Android 12/13 when the stop list exceeds about 40 stops. The remaining route is lost and must be reloaded from the server. Nothing is recovered from the device.</li><li><strong>Reassignments don&#39;t reach the driver.</strong> Quote (UXR-02, dispatcher): &quot;I reassign a route and the driver doesn&#39;t see it for ten, fifteen minutes. By then they&#39;ve driven the wrong way. We keep a WhatsApp group as the real system.&quot;</li><li>Observed (BUG-2044, Critical): reassignments take 8&ndash;15 minutes to propagate to the driver app. No push notification is sent on a route change. Drivers act on stale routes.</li><li><strong>Photo uploads fail without feedback.</strong> Quote (UXR-07, warehouse lead): &quot;Proof-of-delivery photos take forever to upload and half fail. Drivers don&#39;t know if it worked, so they retake three times.&quot;</li><li>Observed (BUG-2061, High): about 35% of uploads fail on weak signal. There is no retry queue. There is no success confirmation, so the driver cannot tell whether the upload worked.</li><li><strong>Journey map, a shareable link or the map file you committed:</strong></li></ul></div><div class="col" style="--col:#34d399"><h4>Journey map</h4><p class="note"><a href="https://github.com/agarciawaters-medallia/pm-final-project/blob/main/02-discovery/future-state-journey.svg" target="_blank" rel="noopener">Open the journey map (future-state-journey.svg)</a></p></div></div></div>
+
+<div class="m-card" style="--col:#60a5fa"><div class="m-head"><div class="m-num">3 &middot; Module 4</div><div class="m-name">Roadmap, PRD &amp; Prototype</div></div><div class="m-body"><h4>Scoring</h4><p>Value and Effort are 1&ndash;5. Quadrant: Value 4&ndash;5 = high value; Effort 1&ndash;2 = low effort. Splits: B1 &rarr; B1a (v1, Now, all accounts at GA) + B1 (Phase 2 iteration, Next); B3 &rarr; B3a (v1, Next) + B3 (full, Later); B4 &rarr; B4a (research spike, Later) + B4 (full build, Cut until the spike validates it). Now is capped at one major project plus one quick win, so B3a sits in Next.</p>
+<table class="tbl" style="--col:#60a5fa"><tr><th>ID</th><th>Feature</th><th>V</th><th>E</th><th>Quadrant</th><th>Bucket</th><th>Lane</th><th>Rationale</th></tr>
+<tr><td>B1a</td><td>One-Click Compliance Checklist, v1</td><td>5</td><td>3</td><td>Major Project</td><td>70 Core</td><td>Now</td><td>Targets the 14.6-min compliance step, the largest single time sink in the backlog. v1 pre-fills from route data so drivers confirm instead of typing. Ships to all accounts at GA.</td></tr>
+<tr><td>B3a</td><td>Shift Handoff Summary, one-tap confirm (v1)</td><td>4</td><td>2</td><td>Quick Win</td><td>70 Core</td><td>Next</td><td>Cuts the ~6.8 min/day handoff to one screen and one tap. Moved from Now because the Now lane has one quick-win slot.</td></tr>
+<tr><td>B1</td><td>Checklist iteration (Phase 2)</td><td>5</td><td>4</td><td>Major Project</td><td>70 Core</td><td>Next</td><td>Extends v1 pre-fill coverage using v1 data from GA. Effort 4 reflects the wider field coverage.</td></tr>
+<tr><td>B3</td><td>Shift Handoff Wizard (full guided flow)</td><td>5</td><td>3</td><td>Major Project</td><td>70 Core</td><td>Later</td><td>Full guided handoff with an exceptions step. Waits on B3a v1 feedback. Biggest backlog time saving after B1a.</td></tr>
+<tr><td>B2</td><td>Smart Daily Report Auto-Fill</td><td>4</td><td>4</td><td>Major Project</td><td>10 Explore</td><td>Later</td><td>Unproven AI bet. High value only if auto-fill is accurate, and it depends on B1a&#39;s data quality.</td></tr>
+<tr><td>B5</td><td>Step Progress Indicator</td><td>2</td><td>1</td><td>Fill-In</td><td>70 Core</td><td>Later</td><td>Cheap, but moves none of the four moments of misery.</td></tr>
+<tr><td>B6</td><td>Driver Alert Notifications (route-change and compliance-flag pushes)</td><td>4</td><td>2</td><td>Quick Win</td><td>20 Adjacent</td><td>Now</td><td>Drivers learn about route changes and compliance flags from a push instead of texting the dispatcher to check. Low effort on existing push infrastructure. Does not fix routing accuracy (BUG-2068).</td></tr>
+<tr><td>B9</td><td>Compliance Audit Trail Export</td><td>3</td><td>2</td><td>Fill-In</td><td>70 Core</td><td>Cut</td><td>Serves auditors, not drivers. Little effect on time lost per day.</td></tr>
+<tr><td>B4a</td><td>Coordinator Dashboard, research spike</td><td>3</td><td>2</td><td>Fill-In</td><td>20 Adjacent</td><td>Later</td><td>Tests whether two-tap coordinator scheduling is worth building. Its value is indirect. No engineering build.</td></tr>
+<tr><td>B4</td><td>Mobile-First Coordinator Dashboard (full build)</td><td>2</td><td>4</td><td>Time Sinker</td><td>20 Adjacent</td><td>Cut</td><td>Effort 4 and no direct anchor link. Revisit only if the B4a spike validates the two-tap flow and a driver-route effect.</td></tr>
+<tr><td>B7</td><td>Contextual AI ETA Display</td><td>2</td><td>3</td><td>Time Sinker</td><td>70 Core</td><td>Cut</td><td>Current adoption is 11%. Touches none of the four moments of misery.</td></tr>
+<tr><td>B8</td><td>Fleet Analytics Manager View</td><td>2</td><td>4</td><td>Time Sinker</td><td>20 Adjacent</td><td>Cut</td><td>Executive persona, not the frontline driver. High effort.</td></tr>
+<tr><td>B10</td><td>In-App Coordinator Training</td><td>2</td><td>3</td><td>Time Sinker</td><td>20 Adjacent</td><td>Cut</td><td>Coordinator onboarding. No link to driver time lost.</td></tr>
+</table>
+<p><strong>Coverage gap:</strong> the four moments of misery (three-tap delivery marking UXR-01/BUG-2055, route overrides UXR-05/BUG-2068, crash on long routes UXR-03/BUG-2031, blank route offline UXR-06/BUG-2050) are not covered by any backlog row. Only the handoff and compliance rows move the headline metric. Those four need new backlog items before they can be scored.</p>
+
+<div class="cols3"><div class="col" style="--col:#60a5fa"><h4>Now</h4><p>Two slots: one major project (v1 to all accounts) and one quick win.</p><ul>
+<li><strong>B1a &middot; One-Click Compliance Checklist, v1 (Major Project).</strong> Ships: a pre-filled compliance checklist that drivers confirm and submit, released to all accounts at GA. Gated by the pre-GA A/B test (Module 5). Done when: v1 is live for all accounts, compliance step time is measured against the 14.6-min baseline, and the Driver CSAT guardrail holds.</li>
+<li><strong>B6 &middot; Driver Alert Notifications, route-change and compliance-flag pushes (Quick Win).</strong> Ships: push alerts to drivers when a route changes or a compliance flag is raised, using existing push infrastructure. Not in this cut: alert preferences, quiet hours, or a dispatcher-side composer. Done when: alerts are live for all drivers, and dispatcher texts about route changes are compared with the pre-launch count.</li></ul>
+
+</div><div class="col" style="--col:#60a5fa"><h4>Next</h4><ul>
+<li><strong>B1 &middot; Checklist iteration, Phase 2 (Major Project).</strong> Scope: extend v1 pre-fill coverage using v1 data from GA. Scope to be set from GA results. Proposed; not yet reviewed by engineering.</li>
+<li><strong>B3a &middot; Shift Handoff Summary, v1 (Quick Win).</strong> Scope, proposed for the designer and CS lead to confirm:</li></ul>
+<ul><li><strong>Included in v1:</strong> one screen built from the driver&#39;s route data showing stops completed, stops still open (address and sequence), and stops skipped or failed, each with a reason the driver picks from a fixed list. One &quot;Confirm handoff&quot; tap sends the summary to the dispatcher. The dispatcher sees a read-only summary, with nothing to fill in.</li>
+<li><strong>Not in v1:</strong> the multi-step guided flow, free-text notes, photos, dispatcher actions on exceptions, a receiver acknowledgment step, and offline use. The summary needs a signal, so the blank-route problem (UXR-06/BUG-2050) still applies.</li>
+<li><strong>Done when:</strong> handoffs are submitted in-app across all accounts, handoff time is measured against the ~6.8 min/day baseline, and the Driver CSAT guardrail holds.</li></ul>
+
+</div><div class="col" style="--col:#60a5fa"><h4>Later</h4><ul>
+<li><strong>B3 &middot; Shift Handoff Wizard, full guided flow (Major Project).</strong> Outcome: a guided handoff with an exceptions step, replacing the v1 summary. Source: backlog only. Waits on B3a v1 feedback before it is scoped.</li>
+<li><strong>B2 &middot; Smart Daily Report Auto-Fill (Explore).</strong> Outcome: drivers review a drafted daily report instead of writing one. Source: backlog only. Depends on B1a data.</li>
+<li><strong>B5 &middot; Step Progress Indicator (Fill-In).</strong> Outcome: drivers see where they are in the dispatch workflow. Source: backlog only.</li>
+<li><strong>B4a &middot; Coordinator Dashboard research spike (Fill-In).</strong> Outcome: a go/no-go on the full dashboard, based on whether coordinators finish scheduling and coordination in two taps and whether that plausibly lifts driver routes. Scope, proposed for the designer and CS lead to confirm:</li></ul>
+<ul><li><strong>Included:</strong> a clickable prototype covering dispatch, compliance and handoff in two taps. Test it in moderated sessions with coordinators, timing their current and prototype flows. Write up the findings for the go/no-go.</li>
+<li><strong>Not included:</strong> any engineering build, production data, or routing changes.</li>
+<li><strong>Done when:</strong> the go/no-go memo has measured tap and time results and a stated view on the driver-route link.</li>
+<li><strong>Lane note:</strong> this is a Fill-In, so it sits in Later under the lane rules. It needs designer and CS lead time, not engineering. Move it up if that capacity is free.</li>
+<li><strong>Source:</strong> PM team decision, not a customer request. The driver-route effect is unproven.</li></ul>
+
+</div></div>
+<h4>Cut List</h4>
+<table class="tbl" style="--col:#60a5fa"><tr><th>ID</th><th>Feature</th><th>Reason</th></tr>
+<tr><td>B9</td><td>Compliance Audit Trail Export</td><td>Serves auditors, not drivers. Little effect on time lost per day.</td></tr>
+<tr><td>B4</td><td>Mobile-First Coordinator Dashboard (full build)</td><td>Effort 4 and no direct anchor link. Revisit only if the B4a spike validates the flow and a driver-route effect.</td></tr>
+<tr><td>B7</td><td>Contextual AI ETA Display</td><td>11% adoption and no link to any moment of misery.</td></tr>
+<tr><td>B8</td><td>Fleet Analytics Manager View</td><td>Executive persona. Effort 4 with no driver-time benefit this quarter.</td></tr>
+<tr><td>B10</td><td>In-App Coordinator Training</td><td>Coordinator onboarding. No effect on driver time lost.</td></tr>
+</table>
+
+<h4>Now lane mix (70 / 20 / 10)</h4><p>Actual Now mix: <strong>70 Core: 1 of 2 (50%) &middot; 20 Adjacent: 1 of 2 (50%) &middot; 10 Explore: 0.</strong> Target is 70 / 20 / 10. The Now lane does not match it: B1a is Core (the major project) and B6 is Adjacent (the quick win). The one Explore bet with Value 4 (B2) has Effort 4, which is too large for this cycle. The lane is not padded to hit the mix.</p>
+
+<h4>PRD snippets</h4><p><strong>Compliance Checklist v1 (B1a)</strong> &middot; Author: Amanda Garcia-Waters &middot; Status: Draft &middot; Target: High-Fidelity Prototype</p>
+
+<h4>The Big Picture</h4><p><strong>Vision:</strong> A driver finishes the daily compliance checklist by confirming pre-filled answers in one pass, not by re-entering them.</p>
+<p><strong>Press release (draft):</strong></p><p>Drivers across RouteLogic Velocity accounts no longer key in their compliance checklist from scratch. The checklist now fills itself from each driver&#39;s route and stop data, and the driver reviews one screen, changes only what is wrong or missing, and submits. Compliance used to take 14.6 minutes a day across several screens. Drivers now confirm most answers with a single tap.</p>
+<p>When the route data is missing or fails to load, nothing blocks the driver. Every field becomes an editable entry on the same screen, and the checklist still submits. A broken pre-fill means the driver types the answers, not that they text the dispatcher to get the checklist accepted.</p>
+
+<p><strong>Success metrics (feature layer):</strong></p><ul>
+<li><strong>Contribution target:</strong> average daily compliance step time, from checklist open to submit, goes from <strong>14.6 min to 7 min or less</strong> (7.6 min of the 16-minute headline). The pre-GA ship bar is a 20% reduction (Module 5). The full 50% is tracked after GA.</li>
+<li><strong>Guardrail:</strong> Driver CSAT for the Compliance cluster (5.0 scale) must not drop below the 2.8 baseline.</li></ul>
+
+<h4>The Details</h4><p><strong>User stories</strong></p>
+<p>1. <strong>As a</strong> frontline driver finishing a route, <strong>I want</strong> the compliance checklist pre-filled from my route and stop data, <strong>so that</strong> I confirm answers instead of re-entering them.</p><ul><li>Given all required fields can be pre-filled, when I open the checklist, then I can submit with no edits and no more than one tap on Submit.</li><li>Given a field is pre-filled, when I see it, then it shows its value and a &quot;Pre-filled&quot; label.</li></ul>
+<p>2. <strong>As a</strong> frontline driver with one hand free in the rain, <strong>I want</strong> the whole checklist on one screen with one submit action, <strong>so that</strong> I never tap through several steps to finish it.</p><ul><li>Given the checklist is open, when I look at it, then every item is visible on one screen (no multi-step wizard) and Submit is always visible.</li></ul>
+<p>3. <strong>As a</strong> frontline driver whose route data is missing or wrong, <strong>I want</strong> every affected field to become an editable entry on the same screen, <strong>so that</strong> a broken pre-fill never stops my checklist from being submitted.</p><ul><li>Given a field has no source value, then it shows empty with a &quot;Needs input&quot; tag.</li><li>Given the pre-fill source fails to load, then the banner &quot;Pre-fill unavailable, enter values&quot; appears, all fields become editable, and Submit still works once required fields are filled.</li></ul>
+
+<p><strong>Screens to build (exactly 3)</strong></p><p>1. <strong>Entry point: End-of-route summary.</strong> A &quot;Complete compliance&quot; button on the route summary, shown once the route&#39;s last stop is complete. Shows &quot;N items pre-filled, M need input&quot;. If pre-fill failed, shows &quot;Manual entry needed&quot; instead.</p>
+<p>2. <strong>Feature core: Checklist screen.</strong> One screen with every compliance item. Each pre-filled item shows its value, a &quot;Pre-filled&quot; label, and a one-tap &quot;Edit&quot; control. Items with no source value show an empty field and a &quot;Needs input&quot; tag. A banner appears when the pre-fill is unavailable. A full-width &quot;Submit checklist&quot; button is always visible at the bottom.</p>
+<p>3. <strong>Success/confirmation.</strong> &quot;Checklist submitted&quot; with the submit timestamp, the time taken, and a read-only list of each recorded value marked Pre-filled or Manual. A &quot;Back to route&quot; button returns to the route summary.</p>
+
+<p><strong>Functional requirements (from Must have)</strong></p><p>1. At least 90% of compliance fields are pre-filled from route and stop data at launch.</p><p>2. All compliance items render on one screen. Submit is visible without scrolling on a standard phone.</p><p>3. A driver who accepts all pre-filled values can submit in one tap, with no other interaction.</p><p>4. Any field with a missing, null, or invalid pre-fill value renders as an editable field tagged &quot;Needs input&quot;. No field is hidden.</p><p>5. If the pre-fill source fails to load, the screen switches to full manual entry within 2 seconds, and Submit remains enabled once required fields are filled.</p><p>6. Submit is never blocked by a pre-fill error. Zero submissions are rejected for a pre-fill cause.</p><p>7. Each submitted record stores start time, submit time, and the source (Pre-filled or Manual) of every field, so the 14.6-minute baseline can be measured.</p>
+
+<p><strong>Smart behaviors (If/Then)</strong></p>
+<table class="tbl" style="--col:#60a5fa"><tr><th>Situation</th><th>Outcome</th></tr>
+<tr><td>Every field has a source value from today&#39;s route and stop data</td><td>Every field shows as Pre-filled. The driver submits in one tap.</td></tr>
+<tr><td>A field has no source value (null or empty)</td><td>The field shows empty with &quot;Needs input&quot;. Submit stays enabled and the record marks that field as Manual.</td></tr>
+<tr><td>A pre-filled value fails validation (for example, not in the allowed list)</td><td>The field is treated as &quot;Needs input&quot;. The rejected value appears as a hint and is never auto-submitted.</td></tr>
+<tr><td>The pre-fill source fails to load</td><td>All fields switch to manual entry, the banner appears, and Submit works once required fields are filled.</td></tr>
+<tr><td>The driver edits a pre-filled value</td><td>The field is marked Manual in the record, and the original pre-filled value stays visible in the log.</td></tr>
+<tr><td>The route has zero stops</td><td>The checklist opens in full manual mode with no values inferred.</td></tr>
+</table>
+
+<p><strong>Technical constraints (what not to build)</strong></p><ul><li>No external APIs. Pre-fill reads data already loaded in the app&#39;s state.</li><li>No login or new sign-in screen. Use the driver&#39;s existing session.</li><li>State with <code>useState</code> only. No Redux, context providers, or persistence libraries.</li><li>No offline submit queue, no retry queue, and no new backend endpoints.</li><li>No AI generation of values. Pre-fill copies stored values only.</li></ul>
+
+<h4>The Logistics</h4><p><strong>Features out (from Won&#39;t have)</strong></p><ul><li>Audit trail PDF export (B9, cut)</li><li>Smart daily report auto-fill (B2, Later)</li><li>Coordinator review queue for submitted checklists</li><li>Offline submit and retry queue (BUG-2050, BUG-2061)</li><li>Free-text notes</li><li>External compliance system or API integrations</li></ul>
+
+<p><strong>Edge cases</strong></p><ul><li><strong>Submit with no signal:</strong> the submit fails, all entered values stay on screen, and the message reads &quot;Not sent. Tap to retry.&quot; Values are never cleared.</li><li><strong>Stops still open at checklist time:</strong> show a warning (&quot;2 stops still open&quot;) but do not block submit, per Must have 6.</li><li><strong>Long route (40+ stops, BUG-2031 threshold):</strong> the checklist reads pre-computed counts and never loops the full stop list, so the screen does not crash.</li><li><strong>Hallucination guard:</strong> every pre-filled value must trace to a named source field. A value with no traceable source is treated as &quot;Needs input&quot; and is never shown as Pre-filled.</li></ul>
+
+<p><strong>Decision log (scope-protecting choices)</strong></p><p>1. <strong>Deterministic copy, not AI generation, for pre-fill.</strong> Compliance answers must be traceable to source data, so v1 copies stored values and never generates them. Cost: fewer fields can be pre-filled than an AI approach could cover.</p><p>2. <strong>Never block submit on a pre-fill error.</strong> Pre-fill failures fall back to manual entry instead of gating the driver. Cost: some manually typed values may be wrong. Mitigation: every record stores the source of each field, so Manual entries can be audited against Pre-filled ones.</p>
+
+<p><strong>Evals (feature-level; the pre-GA test uses the same primary metric, see Module 5)</strong></p><p>1. <strong>Pre-fill accuracy:</strong> at least 90% of pre-filled values are submitted without edit.</p><p>2. <strong>Time on task:</strong> median compliance step time from checklist open to submit is 7 min or less per driver per day, down from 14.6 min.</p><p>3. <strong>Safety triggers:</strong> 0 submissions contain a value that cannot be traced to a source field, and 0 submissions are blocked by a pre-fill error. In forced-failure test runs, the manual fallback works in 100% of cases.</p>
+
+<h4>Wireframes / prototype</h4><p><a href="https://github.com/agarciawaters-medallia/pm-final-project/blob/main/04-roadmap/prototype.html" target="_blank" rel="noopener">Open the clickable prototype in a new tab</a></p><p> It walks the three Compliance Checklist v1 screens: route summary entry, the one-screen checklist with pre-filled and &quot;Needs input&quot; items, and the submit confirmation. A &quot;Simulate pre-fill failure&quot; toggle shows the manual fallback, where every field becomes an entry and submit still works.</p>
+</div></div>
+
+<div class="m-card" style="--col:#3b82f6"><div class="m-head"><div class="m-num">4 &middot; Module 5</div><div class="m-name">Pre-GA A/B Test (Testing &amp; Experimentation Period)</div></div><div class="m-body"><p class="note">This test runs ahead of GA. Its metrics are used only for the GA entry decision. They are not GA success metrics (see Module 6).</p>
+
+<h4>Overview</h4><p>A 30-day randomized A/B test of the full One-Click Compliance Checklist v1 bundle against the current manual compliance checklist, with Frontline Drivers. The test asks whether the v1 bundle cuts compliance checklist completion time enough to justify GA, without lowering Driver CSAT.</p>
+
+<h4>What you&#39;re testing</h4>
+<table class="tbl" style="--col:#3b82f6"><tr><th>Element</th><th>Detail</th></tr>
+<tr><td><strong>Feature under test</strong></td><td>One-Click Compliance Checklist v1, full bundle (B1a in <code>04-roadmap/roadmap-prd-prototype.md</code>)</td></tr>
+<tr><td><strong>Hypothesis under test</strong></td><td>For Frontline Drivers, the full v1 pre-filled checklist will cut compliance checklist completion time by at least 20%, without lowering Driver CSAT.</td></tr>
+<tr><td><strong>Experiment design</strong></td><td>A/B, randomized by driver, 50/50 split, 30 days</td></tr>
+<tr><td><strong>Control</strong></td><td>Current manual compliance checklist: multi-screen, every field entered by the driver</td></tr>
+<tr><td><strong>Variant</strong></td><td>Full v1 bundle: pre-filled answers, one-screen checklist, &quot;Needs input&quot; tags, manual fallback banner, end-of-route entry point, single submit</td></tr>
+<tr><td><strong>Held constant</strong></td><td>App build, route and stop data, release schedule, and all features outside the compliance checklist</td></tr>
+<tr><td><strong>Sample</strong></td><td>1,000 drivers per arm (2,000 total), drawn from the driver base at launch</td></tr>
+<tr><td><strong>Primary metric</strong></td><td>Average compliance checklist completion time, in minutes per driver per day. Compliance is the largest single source of attributed time lost, so it is the lead indicator for the headline goal.</td></tr>
+<tr><td><strong>Baseline</strong></td><td>14.6 min per driver per day</td></tr>
+<tr><td><strong>MDE</strong></td><td>20% reduction, or 2.9 min (target: 11.7 min or less per driver per day)</td></tr>
+<tr><td><strong>Significance</strong></td><td>p &lt; 0.05, two-sided</td></tr>
+<tr><td><strong>Analysis</strong></td><td>Driver-day observations, clustered by driver</td></tr>
+<tr><td><strong>Guardrail metric</strong></td><td>Driver CSAT (Compliance cluster), 5.0 scale. Baseline 2.8; must not drop below 2.8.</td></tr>
+<tr><td><strong>Limits of this test</strong></td><td>Checklist time is a proxy. The test does not measure the other friction points in the persona&#39;s journey: taps to mark deliveries, route overrides, crashes on long routes, and offline use.</td></tr>
+</table>
+
+<h4>Decision rule (applied once, at day 30)</h4>
+<ol><li><strong>SHIP</strong> if both hold: variant checklist time is at least 20% lower than control (11.7 min or less), at p &lt; 0.05 two-sided; and Driver CSAT (Compliance) is at or above 2.8 at day 30. A SHIP decision is the entry condition for GA.</li>
+<li><strong>PIVOT</strong> if the variant is significantly faster but by less than 20%, or the result is not significant at day 30. Redesign the bundle and re-test. Do not ship.</li>
+<li><strong>STOP</strong> if Driver CSAT (Compliance) falls below 2.8 at any check during the test. This overrides any time savings.</li></ol>
+<p>Rules that apply throughout:</p><ul><li>No early stopping for significance.</li><li>No changes to these criteria after launch.</li><li>The 50% feature contribution target (14.6 &rarr; 7 min) is tracked after GA. It is not part of the ship rule.</li></ul>
+</div></div>
+
+<div class="m-card" style="--col:#818cf8"><div class="m-head"><div class="m-num">5 &middot; Module 6</div><div class="m-name">GA Launch Plan &amp; Success Dashboard</div></div><div class="m-body">
+<h4>Go-to-market summary</h4>
+<p><strong>Scenario:</strong> RouteLogic (B2B)</p>
+<p><strong>Feature:</strong> One-Click Compliance Checklist v1</p>
+<p><strong>Entry condition:</strong> SHIP decision from the pre-GA A/B test (Module 5).</p>
+<p><strong>Goal:</strong> Engagement and adoption. Reduce friction for existing users and reduce workarounds outside of the product.</p>
+<p><strong>Launch scope:</strong> v1 to all accounts and all drivers at GA. There is no staged or account-limited rollout in this release. Later changes ship as Phase 2 iterations.</p>
+<p><strong>Launch tier:</strong> S/M, part of the fuller V1 release. Contributes to the headline workaround-time goal and the retention initiative.</p>
+
+<h4>Audience</h4><ul>
+<li><strong>Pre-release (Week -1):</strong> Account admins, coordinators, and team leads/dispatchers across organization levels. They share the upcoming change through dispatch and team-lead briefings.</li>
+<li><strong>Support and account teams (Week -1):</strong> Receive a quick demo before launch.</li>
+<li><strong>Sales (Week -1):</strong> Receives a holding statement on the first iteration of the checklist. No demo or sales asset push at launch.</li>
+<li><strong>Primary (activated Week 1):</strong> Frontline drivers in all accounts. Drivers care about the change once it is live in their app, so they are not part of pre-release comms.</li></ul>
+
+<h4>Channels (two owned channels)</h4>
+<p>1. <strong>Owned email</strong> to account admins, coordinators, and team leads (Week -1), with the demo video and support article embedded, plus a short script for sharing the change at dispatch or team-lead briefings.</p>
+<p>2. <strong>Owned mobile push and in-app onboarding</strong> to frontline drivers (Week 1). Push is suppressed while a driver is on an active route.</p>
+<p>Earned social is cut as a launch channel. Social listening continues as a background feedback signal.</p>
+
+<h4>Enablement &amp; assets</h4><ul>
+<li>Support article finalized by the Documentation Lead (Week -1), for pre-launch email.</li>
+<li>Click-through demo video owned by the Product Designer (Week -1).</li>
+<li>Quick demo for Support and account teams (Week -1).</li>
+<li>Sales holding statement (Week -1).</li>
+<li>No additional budget required. Support staffing remains as normal. Checklist-related ticket volume should fall if adoption succeeds.</li></ul>
+
+<h4>Sequence</h4><p>Pre-GA A/B test (30 days, Module 5) &rarr; SHIP decision &rarr; GA preparation (Week -1) &rarr; GA launch (Week 1) &rarr; readouts (Weeks 2 and 4).</p>
+
+<h4>Owners and timeline</h4>
+<table class="tbl" style="--col:#818cf8"><tr><th>When</th><th>Activity</th><th>Owner</th></tr>
+<tr><td>Week -1</td><td>Support article finalized</td><td>Documentation Lead</td></tr>
+<tr><td>Week -1</td><td>Click-through demo video finalized</td><td>Product Designer</td></tr>
+<tr><td>Week -1</td><td>Pre-release email and dispatch/briefing talking points to admins, coordinators, team leads</td><td>Product Marketing Manager</td></tr>
+<tr><td>Week -1</td><td>Support and account team demo</td><td>Product Designer (presenter), PM (coordination)</td></tr>
+<tr><td>Week -1</td><td>Sales holding statement</td><td>Product Marketing Manager</td></tr>
+<tr><td>Week 1</td><td>In-app launch: push notifications and automatic in-app appearance in the existing compliance workflow. Notifications scheduled by Engineering Manager; copy written by PM and approved by PM and Product Marketing Manager</td><td>Engineering Manager, PM, Product Marketing Manager</td></tr>
+<tr><td>Weeks 2&ndash;4</td><td>Monitor GA metrics; readout end of Week 2; Phase 2 scope decision end of Week 4</td><td>PM</td></tr>
+</table>
+
+<h4>GA success dashboard</h4>
+<p class="note">Feature-specific metrics for the GA launch period. These are separate from the pre-GA test metrics.</p>
+<table class="tbl" style="--col:#818cf8"><tr><th>KPI</th><th>Baseline</th><th>Target</th><th>Window</th></tr>
+<tr><td><strong>Adoption:</strong> drivers completing checklist via V1 &divide; drivers completing any checklist</td><td>Manual-checklist usage, pre-launch</td><td>75%</td><td>Weeks 1&ndash;2</td></tr>
+<tr><td><strong>Bad signal:</strong> drivers who completed V1 in Week 1 and returned to manual checklist in Week 2 &divide; drivers who completed V1 in Week 1</td><td>n/a</td><td>20% or below. Above 20% triggers an iteration review.</td><td>Week 2 readout</td></tr>
+<tr><td><strong>Comms open rate:</strong> admin, coordinator, team-lead email</td><td>Prior release comms</td><td>40%</td><td>Week -1</td></tr>
+<tr><td><strong>Comms open rate:</strong> push and in-app notifications</td><td>Prior release notifications</td><td>40%</td><td>Week 1</td></tr>
+<tr><td><strong>Checklist-related support tickets</strong> (monitored)</td><td>Pre-launch volume</td><td>Direction: down</td><td>Weeks 1&ndash;4</td></tr>
+</table>
+
+<h4>Feature and headline monitoring (not GA gates)</h4>
+<table class="tbl" style="--col:#818cf8"><tr><th>Metric</th><th>Baseline</th><th>Target</th><th>Role</th></tr>
+<tr><td>Checklist step time, V1 users (median)</td><td>14.6 min per driver per day</td><td>7 min or less (7.6 min contribution)</td><td>Feature contribution. Tracked after GA.</td></tr>
+<tr><td>Driver CSAT, compliance cluster</td><td>2.8</td><td>At or above 2.8</td><td>Guardrail. Reviewed at Weeks 2 and 4.</td></tr>
+<tr><td>Avg daily manual workaround time per driver</td><td>31 min/day</td><td>15 min/day</td><td>Headline outcome. Reported quarterly across phases.</td></tr>
+</table>
+<p class="note">Measurement note: the checklist runs on multiple days each week, so a driver has several opportunities to use V1 per week. The bad-signal calculation uses per-driver activity across all shifts in the week, not a single session.</p>
+
+<h4>Decision rule (end of Week 2)</h4><ul>
+<li><strong>Go:</strong> adoption at or above 75% and bad signal at or below 20%. Continue to Weeks 3&ndash;4 and prepare Phase 2.</li>
+<li><strong>Iterate:</strong> adoption at or above 75%, but bad signal above 20%. Fix the workflow before adding Phase 2 scope.</li>
+<li><strong>Pause:</strong> adoption below 75% after two weeks. Investigate reach and push effectiveness before further comms.</li></ul>
+</div></div>
+
+</div></section>
+
+<section><div class="eyebrow">Module 6</div><h2>Individual Insights</h2><p class="lede">Where the work was hardest, the moment my thinking changed, and what I learned.</p><div class="in-grid"><div class="in-card" style="--col:#22d3ee"><div class="in-label">Friction points</div><p>Outside of some technical challenges some of the key friction points were in how to apply principals that I&#39;ve not had the opportunity to practice in our real-world work. For example, I needed to better understand some of the core testing statistical principles before being able to develop an accurate test plan.</p></div><div class="in-card" style="--col:#a78bfa"><div class="in-label">Aha moment</div><p>There were actually a few aha! moments when working through Claude with the available sample data by having data to both validate and challenge my own product sense and assumptions. Having my first prototype and being able to iterate quickly was a great feeling to continue iterating on.</p></div><div class="in-card" style="--col:#fbbf24"><div class="in-label">Key learnings</div><p>While we&#39;ve had challenges in having robust enough data and metrics available for data driven benchmark goals, testing, or post-launch tracking that is an area that I&#39;d like to see us take with us as an organization and personally. I really enjoyed the example of being able to source data around customer feedback, support tickets, csat and nps scores to get a holistic view for discovery that can then be synthesized and evaluated through AI tools which I hope we can implement for our teams.</p></div></div></section>
+<footer>Amanda Garcia-Waters &middot; Product Management Foundations &middot; Final Project &middot; v2 draft for review</footer>
+</main>
+</body>
+</html>
