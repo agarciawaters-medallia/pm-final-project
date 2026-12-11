@@ -46,7 +46,7 @@ _Read your hook back as a skeptical stakeholder. If you don't feel the urgency, 
 
 ## 7. Finalized hypothesis _(complete in Module 3)_
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
+> We must solve the risk of customer churn by addressing the administrative burden of using RouteLogic, so customers stop seeking alternate execution paths due to friction in completing core tasks.
 
 ## Link to full artifact
 
